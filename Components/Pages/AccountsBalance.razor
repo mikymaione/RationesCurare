@@ -61,10 +61,7 @@
     protected override async Task OnInitializedAsync()
     {
         items = await Db.Movimentis
-            .Where(m =>
-                m.Soldi != 0
-                && m.TipoNavigation.Nascondi != true
-            )
+            .Where(m => m.TipoNavigation.Nascondi != true)
             .GroupBy(m => m.Tipo)
             .Select(g => new Balance
             (
