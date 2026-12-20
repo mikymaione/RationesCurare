@@ -130,7 +130,7 @@ else
 
     private bool loading;
     
-    private string returnUrl = "/transactions/";
+    private string returnUrl = "/recurring/";
 
     protected override async Task OnInitializedAsync()
     {
@@ -263,15 +263,31 @@ else
         loading = true;
 
         if (id > -1)
-        {            
-            var confermato = await JS.InvokeAsync<bool>("confirm", "Are you sure you want to delete this recurring transaction?");
+        {
+            var hasMovimenti = await Db.Movimentis
+                .AnyAsync(m => m.IdmovimentoTempo == id.Value);
+
+            var message = hasMovimenti
+                ? "This recurring transaction is linked to existing transactions. Do you want to expire it today instead of deleting it?"
+                : "Are you sure you want to delete this recurring transaction?";
+
+            var confermato = await JS.InvokeAsync<bool>("confirm", message);
             
             if (confermato)
             {
                 var transaction = await Db.MovimentiTempos.FindAsync(id.Value)
                     ?? throw new Exception("Recurring transaction not found");
 
-                Db.MovimentiTempos.Remove(transaction);
+                if (hasMovimenti)
+                {
+                    transaction.Scadenza = DateTime.Now;
+                    Db.MovimentiTempos.Update(transaction);
+                }
+                else
+                {
+                    Db.MovimentiTempos.Remove(transaction);
+                }
+
                 await Db.SaveChangesAsync();
                 
                 NavigationManager.NavigateTo(returnUrl);

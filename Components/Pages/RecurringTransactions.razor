@@ -93,6 +93,10 @@
 
     protected override async Task OnInitializedAsync() =>
         items = await Db.MovimentiTempos
+            .Where(x =>
+                x.Scadenza == null
+                || x.Scadenza > DateTime.Now
+            )
             .OrderBy(x => x.GiornoDelMese)
             .ToListAsync();
 
