@@ -51,6 +51,12 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     {
         options.LoginPath = "/signin";
         options.ExpireTimeSpan = TimeSpan.FromDays(30);
+        options.Events.OnRedirectToLogin = context =>
+        {
+            // Evita di appendere ?ReturnUrl=... all'URL di login
+            context.Response.Redirect(options.LoginPath);
+            return Task.CompletedTask;
+        };
     });
 
 builder.Services.AddAuthorization();
