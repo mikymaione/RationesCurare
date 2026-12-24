@@ -49,18 +49,20 @@
     <h2>Get started</h2>
     <p class="giustificato">Ready to take control of your personal finances?</p>
 
-    @if (isInstallable)
-    {
-        <button id="butInstall" type="button" class="bottomspace btn-icon-label" @onclick="TriggerInstallPrompt">
-            <span class="googleIcon" aria-hidden="true">install_desktop</span>
-            <span class="btn-label">Install the app on your device</span>
-        </button>
-    }
+    <div class="bottomspace" style="display: flex; flex-wrap: wrap; gap: 12px;">
+        @if (isInstallable)
+        {
+            <button id="butInstall" type="button" class="btn-icon-label" @onclick="TriggerInstallPrompt">
+                <span class="googleIcon" aria-hidden="true">get_app</span>
+                <span class="btn-label">Install the app on your device</span>
+            </button>
+        }
 
-    <button type="button" class="bottomspace btn-icon-label btn-primary" @onclick="NavigateToLogin">
-        <span class="googleIcon" aria-hidden="true">login</span>
-        <span class="btn-label">Access RationesCurare</span>
-    </button>
+        <button type="button" class="btn-icon-label btn-primary" @onclick="NavigateToLogin">
+            <span class="googleIcon" aria-hidden="true">login</span>
+            <span class="btn-label">Access RationesCurare</span>
+        </button>
+    </div>
 </section>
 
 @code {
@@ -74,9 +76,7 @@
         var user = authState.User;
 
         if (user.Identity?.IsAuthenticated == true)
-        {
             Nav.NavigateTo("/balance");
-        }
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -107,4 +107,5 @@
 
     public void Dispose() =>
         objRef?.Dispose();
+
 }
