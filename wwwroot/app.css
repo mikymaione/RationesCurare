@@ -7,12 +7,90 @@ You should have received a copy of the GNU General Public License along with thi
 */
 
 /* ==========================================================================
+   Design Tokens (Light default & Dark mode)
+   ========================================================================== */
+
+:root {
+    color-scheme: light;
+
+    --brand: #F79E10;
+    --brand-text: #945200;
+    --brand-ink: #161412;
+
+    --bg: #FBF9F5;
+    --surface: #FFFFFF;
+    --surface-alt: #F1ECE2;
+    --control-bg: #F1ECE2;
+    --text: #161412;
+    --muted: #575049;
+
+    --border: #161412;
+    --border-hover: #161412;
+    --shadow: #161412;
+    --shadow-hover: #161412;
+
+    --accent-bg: #161412;
+    --accent-fg: #FBF9F5;
+    --accent-border: #161412;
+
+    --header-bg: #161412;
+    --header-fg: #FBF9F5;
+
+    --good: #0F6B3E;
+    --bad: #B42318;
+    --invalid-bg: #FDE8E6;
+
+    --bar-good: var(--good);
+    --bar-bad: var(--bad);
+    --chart-label: var(--muted);
+    --chart-datalabel: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --brand: #F79E10;
+        --brand-text: #F79E10;
+        --brand-ink: #161412;
+
+        --bg: #1A1714;
+        --surface: #25211D;
+        --surface-alt: #25211D;
+        --control-bg: #25211D;
+        --text: #F5F0E8;
+        --muted: #B8AEA2;
+
+        --border: #6E6459;
+        --border-hover: #F79E10;
+        --shadow: #6E6459;
+        --shadow-hover: #F5F0E8;
+
+        --accent-bg: #F5F0E8;
+        --accent-fg: #161412;
+        --accent-border: #F5F0E8;
+
+        --header-bg: #0D0B09;
+        --header-fg: #F5F0E8;
+
+        --good: #5CE092;
+        --bad: #FF7A70;
+        --invalid-bg: #3D1D1A;
+
+        --bar-good: var(--good);
+        --bar-bad: var(--bad);
+        --chart-label: var(--muted);
+        --chart-datalabel: var(--text);
+    }
+}
+
+/* ==========================================================================
    Base & Reset
    ========================================================================== */
 
 html {
-    scrollbar-color: #F79E10 Canvas;
-    accent-color: #F79E10;
+    scrollbar-color: var(--brand) var(--bg);
+    accent-color: var(--brand);
 }
 
 body {
@@ -24,126 +102,73 @@ body {
     overflow-y: scroll;
     font-family: 'Ubuntu Mono';
     font-size: large;
-    accent-color: #F79E10;
+    background-color: var(--bg);
+    color: var(--text);
+    accent-color: var(--brand);
 }
 
 :focus-visible {
-    outline-color: #F79E10;
+    outline-color: var(--brand);
 }
 
 ::selection {
-    background-color: #F79E10;
+    background-color: var(--brand);
+    color: var(--brand-ink);
 }
 
 ::marker {
-    color: #F79E10;
+    color: var(--brand);
 }
 
 :is(::-webkit-calendar-picker-indicator,
     ::-webkit-clear-button,
     ::-webkit-inner-spin-button,
     ::-webkit-outer-spin-button) {
-    color: #F79E10;
+    color: var(--brand);
 }
 
-@media (prefers-color-scheme: light) {
-    body {
-        background: white;
-        color: black;
-    }
-
-    .disab figcaption,
-    h2,
-    h3,
-    ruby {
-        color: #464453;
-    }
-
-    em,
-    a:link,
-    a:visited {
-        color: #F79E10;
-    }
-
-    a:active,
-    a:hover {
-        color: black;
-    }
-
-    .not-active {
-        text-decoration: none;
-        color: #464453 !important;
-    }
-
-    tbody tr:nth-child(odd) {
-        background-color: #f0f0f0;
-    }
-
-    .trLabelC {
-        color: #464453;
-    }
-
-    .moneyNeutro {
-        color: #000000;
-    }
-
-    .moneyGood {
-        color: #005000;
-    }
-
-    .moneyBad {
-        color: #640000;
-    }
+hr {
+    border: none;
+    border-top: 2px solid var(--border);
 }
 
-@media (prefers-color-scheme: dark) {
-    body {
-        background: #333;
-        color: #FFF;
-    }
+.disab figcaption,
+h2,
+h3,
+ruby {
+    color: var(--muted);
+}
 
-    .disab figcaption,
-    h2,
-    h3,
-    ruby {
-        color: #F2F2F2;
-    }
+em,
+a:link,
+a:visited {
+    color: var(--brand-text);
+}
 
-    em,
-    a:link,
-    a:visited {
-        color: #F79E10;
-    }
+a:active,
+a:hover {
+    color: var(--text);
+}
 
-    a:active,
-    a:hover {
-        color: #FFF;
-    }
+.not-active {
+    text-decoration: none;
+    color: var(--muted) !important;
+}
 
-    .not-active {
-        text-decoration: none;
-        color: #FFF !important;
-    }
+.trLabelC {
+    color: var(--muted);
+}
 
-    tbody tr:nth-child(odd) {
-        background-color: #474747;
-    }
+.moneyNeutro {
+    color: var(--text);
+}
 
-    .trLabelC {
-        color: white;
-    }
+.moneyGood {
+    color: var(--good);
+}
 
-    .moneyNeutro {
-        color: #FFFFFF;
-    }
-
-    .moneyGood {
-        color: #DCFFDC;
-    }
-
-    .moneyBad {
-        color: #FFB4B4;
-    }
+.moneyBad {
+    color: var(--bad);
 }
 
 /* ==========================================================================
@@ -177,15 +202,15 @@ body {
 }
 
 .mycolor {
-    background-color: #F79E10;
+    background-color: var(--brand);
 }
 
 .mytextcolor {
-    color: #F79E10;
+    color: var(--brand-text);
 }
 
 .trLabel {
-    color: #F79E10;
+    color: var(--brand-text);
 }
 
 .bottomspace {
@@ -240,7 +265,8 @@ body {
 
 .cp:hover,
 .cp.active {
-    background-color: #F79E10;
+    background-color: var(--brand);
+    color: var(--brand-ink);
     font-weight: bold;
 }
 
@@ -277,7 +303,7 @@ body {
     gap: 8px;
     padding-bottom: 0.75rem;
     margin-bottom: 1rem;
-    border-bottom: 2px solid #000;
+    border-bottom: 2px solid var(--border);
 }
 
 .menu a,
@@ -295,11 +321,11 @@ body {
     font-weight: bold;
     text-decoration: none;
     white-space: nowrap;
-    background-color: #f0f0f0;
-    color: #000;
-    border: 2px solid #000;
+    background-color: var(--control-bg);
+    color: var(--text);
+    border: 2px solid var(--border);
     border-radius: 0;
-    box-shadow: 3px 3px 0 #000;
+    box-shadow: 3px 3px 0 var(--shadow);
     transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
 }
 
@@ -314,52 +340,20 @@ body {
 }
 
 .menu a:hover {
-    background-color: #F79E10;
-    color: #000;
-    border-color: #000;
-    box-shadow: 3px 3px 0 #000;
+    background-color: var(--brand);
+    color: var(--brand-ink);
+    border-color: var(--border-hover);
+    box-shadow: 3px 3px 0 var(--shadow-hover);
 }
 
 .menu a.active,
 .menu a.active:link,
 .menu a.active:visited,
 .menu a.active:hover {
-    background-color: #000;
-    color: #FFF;
-    border-color: #000;
-    box-shadow: 3px 3px 0 #F79E10;
-}
-
-@media (prefers-color-scheme: dark) {
-    .menu {
-        border-bottom-color: #FFF;
-    }
-
-    .menu a,
-    .menu a:link,
-    .menu a:visited {
-        background-color: #474747;
-        color: #FFF;
-        border-color: #000;
-        box-shadow: 3px 3px 0 #000;
-    }
-
-    .menu a:hover {
-        background-color: #F79E10;
-        color: #000;
-        border-color: #000;
-        box-shadow: 3px 3px 0 #FFF;
-    }
-
-    .menu a.active,
-    .menu a.active:link,
-    .menu a.active:visited,
-    .menu a.active:hover {
-        background-color: #000;
-        color: #FFF;
-        border-color: #000;
-        box-shadow: 3px 3px 0 #F79E10;
-    }
+    background-color: var(--accent-bg);
+    color: var(--accent-fg);
+    border-color: var(--accent-border);
+    box-shadow: 3px 3px 0 var(--brand);
 }
 
 .menu a:active,
@@ -369,7 +363,7 @@ body {
 }
 
 .menu a:focus-visible {
-    outline: 2px solid #F79E10;
+    outline: 2px solid var(--brand);
     outline-offset: 3px;
 }
 
@@ -393,7 +387,7 @@ body {
 
 .form-group:has(:required) label::after {
     content: "*";
-    color: #F79E10;
+    color: var(--brand-text);
 }
 
 button:where(:not(.myBtn)),
@@ -403,64 +397,37 @@ input[type='submit']:where(:not(.myBtn)) {
     font-family: 'Ubuntu Mono';
     font-size: large;
     font-weight: bold;
-    background-color: #f0f0f0;
-    color: #000;
-    border: 2px solid #000;
+    background-color: var(--control-bg);
+    color: var(--text);
+    border: 2px solid var(--border);
     border-radius: 0;
-    box-shadow: 3px 3px 0 #000;
+    box-shadow: 3px 3px 0 var(--shadow);
     cursor: pointer;
     transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
 }
 
 button:where(:not(.myBtn)):hover:not(:disabled):not(.is-busy):not(.is-locked),
 input[type='submit']:where(:not(.myBtn)):hover:not(:disabled) {
-    background-color: #F79E10;
-    color: #000;
-    border-color: #000;
-    box-shadow: 3px 3px 0 #000;
-}
-
-@media (prefers-color-scheme: dark) {
-
-    button:where(:not(.myBtn)),
-    input[type='submit']:where(:not(.myBtn)) {
-        background-color: #474747;
-        color: #FFF;
-        border-color: #000;
-        box-shadow: 3px 3px 0 #000;
-    }
-
-    button:where(:not(.myBtn)):hover:not(:disabled):not(.is-busy):not(.is-locked),
-    input[type='submit']:where(:not(.myBtn)):hover:not(:disabled) {
-        background-color: #F79E10;
-        color: #000;
-        border-color: #000;
-        box-shadow: 3px 3px 0 #FFF;
-    }
+    background-color: var(--brand);
+    color: var(--brand-ink);
+    border-color: var(--border-hover);
+    box-shadow: 3px 3px 0 var(--shadow-hover);
 }
 
 button.btn-primary,
 input[type='submit'].btn-primary {
-    background-color: #000;
-    color: #FFF;
-    border-color: #000;
-    box-shadow: 3px 3px 0 #F79E10;
+    background-color: var(--accent-bg);
+    color: var(--accent-fg);
+    border-color: var(--accent-border);
+    box-shadow: 3px 3px 0 var(--brand);
 }
 
 button.btn-primary:hover:not(:disabled):not(.is-busy):not(.is-locked),
 input[type='submit'].btn-primary:hover:not(:disabled) {
-    background-color: #F79E10;
-    color: #000;
-    border-color: #000;
-    box-shadow: 3px 3px 0 #000;
-}
-
-@media (prefers-color-scheme: dark) {
-
-    button.btn-primary:hover:not(:disabled):not(.is-busy):not(.is-locked),
-    input[type='submit'].btn-primary:hover:not(:disabled) {
-        box-shadow: 3px 3px 0 #FFF;
-    }
+    background-color: var(--brand);
+    color: var(--brand-ink);
+    border-color: var(--border-hover);
+    box-shadow: 3px 3px 0 var(--shadow-hover);
 }
 
 button:where(:not(.myBtn)):active:not(:disabled):not(.is-busy):not(.is-locked),
@@ -473,7 +440,7 @@ input[type='submit'].btn-primary:active:not(:disabled) {
 
 button:where(:not(.myBtn)):focus-visible,
 input[type='submit']:where(:not(.myBtn)):focus-visible {
-    outline: 2px solid #F79E10;
+    outline: 2px solid var(--brand);
     outline-offset: 3px;
 }
 
@@ -568,31 +535,15 @@ input:not([type='submit']):not([type='checkbox']):not([type='radio']) {
     padding: 0.35rem 0.5rem;
     font-size: medium;
     font-family: 'Ubuntu Mono';
-    border: 2px solid #000;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
     border-radius: 0;
-}
-
-@media (prefers-color-scheme: light) {
-
-    select,
-    input:not([type='submit']):not([type='checkbox']):not([type='radio']) {
-        background: #f0f0f0;
-        color: black;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-
-    select,
-    input:not([type='submit']):not([type='checkbox']):not([type='radio']) {
-        background: #474747;
-        color: #FFF;
-    }
 }
 
 select:focus-visible,
 input:not([type='submit']):not([type='checkbox']):not([type='radio']):focus-visible {
-    border-color: #F79E10;
+    border-color: var(--brand);
     outline: none;
 }
 
@@ -609,7 +560,8 @@ input[type="datetime-local"] {
 }
 
 input:user-invalid {
-    background-color: #F79E10;
+    background-color: var(--invalid-bg);
+    border-color: var(--bad);
 }
 
 /* ==========================================================================
@@ -693,11 +645,11 @@ input:user-invalid {
     padding: 0;
     line-height: 1;
     font-size: xx-large !important;
-    background-color: #000;
-    color: #FFF;
-    border: 2px solid #000;
+    background-color: var(--accent-bg);
+    color: var(--accent-fg);
+    border: 2px solid var(--accent-border);
     border-radius: 0;
-    box-shadow: 4px 4px 0 #F79E10;
+    box-shadow: 4px 4px 0 var(--brand);
     cursor: pointer;
     transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
     -webkit-font-smoothing: antialiased !important;
@@ -707,16 +659,10 @@ input:user-invalid {
 }
 
 .myBtn:hover {
-    background-color: #F79E10;
-    color: #000;
-    border-color: #000;
-    box-shadow: 4px 4px 0 #000;
-}
-
-@media (prefers-color-scheme: dark) {
-    .myBtn:hover {
-        box-shadow: 4px 4px 0 #FFF;
-    }
+    background-color: var(--brand);
+    color: var(--brand-ink);
+    border-color: var(--border-hover);
+    box-shadow: 4px 4px 0 var(--shadow-hover);
 }
 
 .myBtn:active {
@@ -725,7 +671,7 @@ input:user-invalid {
 }
 
 .myBtn:focus-visible {
-    outline: 2px solid #F79E10;
+    outline: 2px solid var(--brand);
     outline-offset: 4px;
 }
 
@@ -766,23 +712,36 @@ input:user-invalid {
    ========================================================================== */
 
 thead {
-    background-color: black;
-    color: white;
+    background-color: var(--header-bg);
+    color: var(--header-fg);
     position: sticky;
     top: 0;
     z-index: 1;
 }
 
+thead th {
+    box-shadow: inset 0 -2px 0 var(--brand);
+}
+
 tfoot {
-    background-color: black;
-    color: white;
+    background-color: var(--header-bg);
+    color: var(--header-fg);
     position: sticky;
     bottom: 0;
     z-index: 10;
 }
 
+tfoot td,
+tfoot th {
+    box-shadow: inset 0 2px 0 var(--brand);
+}
+
 tbody tr {
     cursor: pointer;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: var(--surface-alt);
 }
 
 tbody tr a {
@@ -793,12 +752,14 @@ tbody tr a {
 }
 
 tbody tr:hover {
-    color: black !important;
-    background-color: #F79E10 !important;
+    color: var(--brand-ink) !important;
+    background-color: var(--brand) !important;
 }
 
-tbody tr:hover span {
-    color: black;
+tbody tr:hover td,
+tbody tr:hover span,
+tbody tr:hover a {
+    color: var(--brand-ink) !important;
 }
 
 /* 1. VISTA MOBILE DI DEFAULT (<= 745px) */
@@ -864,25 +825,37 @@ div.awesomplete {
 
 div.awesomplete ul {
     width: calc(100vw - 30px);
+    background-color: var(--surface) !important;
+    color: var(--text) !important;
+    border: 2px solid var(--border);
+    border-radius: 0;
 }
 
-div.awesomplete mark,
-div.awesomplete li:hover mark,
-div.awesomplete li[aria-selected="true"] mark {
-    background: #F79E10;
+div.awesomplete ul li {
+    background-color: var(--surface) !important;
+    color: var(--text) !important;
 }
 
-@media (prefers-color-scheme: dark) {
+div.awesomplete>ul:before {
+    background-color: var(--surface);
+}
 
-    div.awesomplete ul,
-    div.awesomplete ul li {
-        background-color: #474747 !important;
-        color: #FFF !important;
-    }
+div.awesomplete mark {
+    background: var(--brand);
+    color: var(--brand-ink);
+}
 
-    div.awesomplete>ul:before {
-        background-color: #474747;
-    }
+div.awesomplete ul li:hover,
+div.awesomplete ul li[aria-selected="true"] {
+    background-color: var(--brand) !important;
+    color: var(--brand-ink) !important;
+}
+
+div.awesomplete ul li:hover mark,
+div.awesomplete ul li[aria-selected="true"] mark {
+    background-color: transparent;
+    color: inherit;
+    text-decoration: underline;
 }
 
 .datalist-dropdown {
@@ -894,44 +867,99 @@ div.awesomplete li[aria-selected="true"] mark {
    ApexCharts Theme Integration
    ========================================================================== */
 
-@media (prefers-color-scheme: light) {
-    :root {
-        --bar-good: #005000;
-        --bar-bad: #640000;
-    }
-
-    .apexcharts-xaxis-label,
-    .apexcharts-yaxis-label,
-    .apexcharts-legend-text,
-    .apexcharts-datalabel {
-        fill: #464453 !important;
-    }
+.apexcharts-xaxis-label,
+.apexcharts-yaxis-label,
+.apexcharts-legend-text {
+    fill: var(--chart-label) !important;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bar-good: #DCFFDC;
-        --bar-bad: #FFB4B4;
-    }
+.apexcharts-datalabel {
+    fill: var(--chart-datalabel) !important;
+}
 
-    .apexcharts-xaxis-label,
-    .apexcharts-yaxis-label,
-    .apexcharts-legend-text {
-        fill: #F2F2F2 !important;
-    }
+.apexcharts-gridline {
+    stroke: var(--border) !important;
+    opacity: 0.35;
+}
 
-    .apexcharts-datalabel {
-        fill: #F79E10 !important;
-    }
+.apexcharts-xaxis line,
+.apexcharts-yaxis line,
+.apexcharts-xaxis-tick {
+    stroke: var(--border) !important;
+}
 
-    .apexcharts-tooltip {
-        background-color: #474747 !important;
-        color: #FFF !important;
-        border: 1px solid #F79E10 !important;
-    }
+.apexcharts-tooltip,
+.apexcharts-xaxistooltip,
+.apexcharts-yaxistooltip {
+    background-color: var(--surface) !important;
+    color: var(--text) !important;
+    border: 2px solid var(--brand) !important;
+    border-radius: 0 !important;
+}
 
-    .apexcharts-tooltip-title {
-        background-color: #333 !important;
-        color: #FFF !important;
-    }
+.apexcharts-tooltip-title {
+    background-color: var(--header-bg) !important;
+    color: var(--header-fg) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+/* Toolbar & menu esportazione (hamburger + dropdown) */
+.apexcharts-toolbar {
+    background: transparent !important;
+    border: none !important;
+}
+
+.apexcharts-menu-icon {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    background: var(--control-bg) !important;
+    border: 2px solid var(--border) !important;
+    border-radius: 0 !important;
+    box-shadow: 2px 2px 0 var(--shadow) !important;
+}
+
+.apexcharts-menu-icon svg {
+    fill: var(--text) !important;
+}
+
+.apexcharts-menu-icon:hover,
+.apexcharts-theme-light .apexcharts-menu-icon:hover,
+.apexcharts-theme-dark .apexcharts-menu-icon:hover {
+    background: var(--brand) !important;
+    border-color: var(--border-hover) !important;
+}
+
+.apexcharts-menu-icon:hover svg,
+.apexcharts-theme-light .apexcharts-menu-icon:hover svg,
+.apexcharts-theme-dark .apexcharts-menu-icon:hover svg {
+    fill: var(--brand-ink) !important;
+}
+
+.apexcharts-menu,
+.apexcharts-theme-light .apexcharts-menu,
+.apexcharts-theme-dark .apexcharts-menu {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border: 2px solid var(--border) !important;
+    border-radius: 0 !important;
+    box-shadow: 3px 3px 0 var(--shadow) !important;
+    padding: 0 !important;
+}
+
+.apexcharts-menu-item {
+    color: var(--text) !important;
+    font-family: 'Ubuntu Mono' !important;
+    font-size: medium !important;
+    padding: 6px 10px !important;
+}
+
+.apexcharts-menu-item:hover,
+.apexcharts-theme-light .apexcharts-menu-item:hover,
+.apexcharts-theme-dark .apexcharts-menu-item:hover {
+    background: var(--brand) !important;
+    color: var(--brand-ink) !important;
 }
