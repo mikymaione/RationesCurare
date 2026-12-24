@@ -9,20 +9,32 @@
 @if (IsAuthenticated)
 {
     <nav class="menu">
-        <NavLink href="balance/" Match="NavLinkMatch.All" ActiveClass="not-active" title="Balance">point_of_sale</NavLink>
-        <NavLink href="accounts/" ActiveClass="not-active" title="Account Management">account_balance_wallet</NavLink>
-        <NavLink href="transactions/" ActiveClass="not-active" title="Transactions">payments</NavLink>
-        <NavLink href="recurring/" ActiveClass="not-active" title="Recurring transaction management">update</NavLink>
-        <NavLink href="logout-cookie/" ActiveClass="not-active" title="Sign Out">logout</NavLink>
+        <NavLink href="balance/" Match="NavLinkMatch.All" ActiveClass="active" title="Balance" aria-label="Balance">
+            <span class="googleIcon" aria-hidden="true">point_of_sale</span>
+            <span class="btn-label">Balance</span>
+        </NavLink>
+        <NavLink href="accounts/" ActiveClass="active" title="Account Management" aria-label="Account Management">
+            <span class="googleIcon" aria-hidden="true">account_balance_wallet</span>
+            <span class="btn-label">Accounts</span>
+        </NavLink>
+        <NavLink href="transactions/" ActiveClass="active" title="Transactions" aria-label="Transactions">
+            <span class="googleIcon" aria-hidden="true">payments</span>
+            <span class="btn-label">Transactions</span>
+        </NavLink>
+        <NavLink href="recurring/" ActiveClass="active" title="Recurring transaction management" aria-label="Recurring transaction management">
+            <span class="googleIcon" aria-hidden="true">update</span>
+            <span class="btn-label">Recurring</span>
+        </NavLink>
+        <NavLink href="logout-cookie/" ActiveClass="active" title="Sign Out" aria-label="Sign Out">
+            <span class="googleIcon" aria-hidden="true">logout</span>
+            <span class="btn-label">Logout</span>
+        </NavLink>
     </nav>
-    <hr />
 }
 
 @Body
 
-<button id="backToTop" class="back-to-top googleIcon" title="Back to top">
-    arrow_upward
-</button>
+<button type="button" id="backToTop" class="myBtn back-to-top googleIcon" title="Back to top" aria-label="Back to top">arrow_upward</button>
 
 <script src="scroll.js"></script>
 

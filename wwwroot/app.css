@@ -11,19 +11,6 @@ html {
     accent-color: #F79E10;
 }
 
-.back-to-top {
-    position: fixed;
-    bottom: 1em;
-    right: 0.7em;
-    display: none;
-    background-color: #F79E10;
-    color: black;
-    border: none;
-    cursor: pointer;
-    z-index: 1000;
-    font-size: x-large;
-}
-
 .nopointer {
     cursor: initial !important;
 }
@@ -203,22 +190,117 @@ div.awesomplete li[aria-selected="true"] mark {
 
 .menu {
     display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #000;
 }
 
-.menu a {
-    display: inline-block;
-    list-style: none;
-    font-family: 'Material Icons';
-    font-size: xx-large;
+.menu a,
+.menu a:link,
+.menu a:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    box-sizing: border-box;
+    height: 2.75rem;
+    padding: 0 10px;
+    font-family: 'Ubuntu Mono';
+    font-size: large;
+    font-weight: bold;
     text-decoration: none;
-}
-
-.menu a:not(:last-of-type) {
-    margin-right: 8px;
+    white-space: nowrap;
+    background-color: #f0f0f0;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 #000;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
 }
 
 .menu a:last-of-type {
     margin-left: auto;
+}
+
+.menu .googleIcon {
+    font-size: x-large;
+    line-height: 1;
+    font-feature-settings: 'liga';
+}
+
+.menu a:hover {
+    background-color: #F79E10;
+    color: #000;
+    border-color: #000;
+    box-shadow: 3px 3px 0 #000;
+}
+
+.menu a.active,
+.menu a.active:link,
+.menu a.active:visited,
+.menu a.active:hover {
+    background-color: #000;
+    color: #FFF;
+    border-color: #000;
+    box-shadow: 3px 3px 0 #F79E10;
+}
+
+@media (prefers-color-scheme: dark) {
+    .menu {
+        border-bottom-color: #FFF;
+    }
+
+    .menu a,
+    .menu a:link,
+    .menu a:visited {
+        background-color: #474747;
+        color: #FFF;
+        border-color: #000;
+        box-shadow: 3px 3px 0 #000;
+    }
+
+    .menu a:hover {
+        background-color: #F79E10;
+        color: #000;
+        border-color: #000;
+        box-shadow: 3px 3px 0 #FFF;
+    }
+
+    .menu a.active,
+    .menu a.active:link,
+    .menu a.active:visited,
+    .menu a.active:hover {
+        background-color: #000;
+        color: #FFF;
+        border-color: #000;
+        box-shadow: 3px 3px 0 #F79E10;
+    }
+}
+
+.menu a:active,
+.menu a.active:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 transparent;
+}
+
+.menu a:focus-visible {
+    outline: 2px solid #F79E10;
+    outline-offset: 3px;
+}
+
+@media (max-width: 745px) {
+    .menu a,
+    .menu a:link,
+    .menu a:visited {
+        min-width: 2.75rem;
+        padding: 0;
+    }
+
+    .menu .btn-label {
+        display: none;
+    }
 }
 
 .giustificato {
@@ -436,12 +518,64 @@ input:user-invalid {
     justify-content: space-between;
 }
 
+/* Sostituisce la .date-presets-container attuale */
 .date-presets-container {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    /* 6 colonne uguali fisse su un'unica riga */
+    container: date-presets / inline-size;
+    display: flex;
+    flex-wrap: nowrap;
     gap: 6px;
     width: 100%;
+}
+
+.date-presets-container .btn-icon-label {
+    flex: 1 0 auto;
+}
+
+.filter-actions-container {
+    container: filter-actions / inline-size;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-actions-container>div {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-icon-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 3px 6px;
+    white-space: nowrap;
+}
+
+.btn-icon-label .googleIcon {
+    line-height: 1;
+    font-size: 1.15em;
+    font-feature-settings: 'liga';
+}
+
+/* Preset data: sotto 880px solo icona, 6 larghi uguali */
+@container date-presets (max-width: 880px) {
+    .date-presets-container .btn-label {
+        display: none;
+    }
+
+    .date-presets-container .btn-icon-label {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}
+
+/* Azioni filtri: sotto 520px solo icona */
+@container filter-actions (max-width: 520px) {
+    .filter-actions-container .btn-label {
+        display: none;
+    }
 }
 
 .googleIcon {
@@ -450,28 +584,83 @@ input:user-invalid {
 
 .myBtn {
     position: fixed;
-    bottom: 24px;
+    bottom: 2.25rem;
     z-index: 99;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    line-height: 1;
     font-size: xx-large !important;
-    border: none !important;
-    outline: none;
-    background-color: #464453;
-    color: white;
+    background-color: #000;
+    color: #FFF;
+    border: 2px solid #000;
+    border-radius: 0;
+    box-shadow: 4px 4px 0 #F79E10;
     cursor: pointer;
-    padding: 5px;
-    border-radius: 5px !important;
-    /* Support for all WebKit browsers. */
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
     -webkit-font-smoothing: antialiased !important;
-    /* Support for Safari and Chrome. */
     text-rendering: optimizeLegibility !important;
-    /* Support for Firefox. */
     -moz-osx-font-smoothing: grayscale !important;
-    /* Support for IE. */
     font-feature-settings: 'liga';
 }
 
 .myBtn:hover {
     background-color: #F79E10;
+    color: #000;
+    border-color: #000;
+    box-shadow: 4px 4px 0 #000;
+}
+
+@media (prefers-color-scheme: dark) {
+    .myBtn:hover {
+        box-shadow: 4px 4px 0 #FFF;
+    }
+}
+
+.myBtn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 transparent;
+}
+
+.myBtn:focus-visible {
+    outline: 2px solid #F79E10;
+    outline-offset: 4px;
+}
+
+.back-to-top {
+    right: 1rem;
+    display: none;
+    z-index: 1000;
+}
+
+.myBtn.btn-icon-label {
+    padding: 0 12px;
+}
+
+.myBtn .googleIcon {
+    font-size: inherit;
+    line-height: 1;
+}
+
+.myBtn .btn-label {
+    font-family: 'Ubuntu Mono';
+    font-size: large;
+    font-weight: bold;
+    padding-right: 2px;
+}
+
+@media (max-width: 745px) {
+    .myBtn.btn-icon-label {
+        padding: 0;
+    }
+
+    .myBtn .btn-label {
+        display: none;
+    }
 }
 
 @media (prefers-color-scheme: light) {

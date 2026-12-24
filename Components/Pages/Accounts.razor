@@ -47,7 +47,10 @@
     </table>
 }
 
-<input class="myBtn googleIcon fsXXL" @onclick="NewAccount" type="submit" title="New account" value="account_balance_wallet" />
+<button type="button" class="myBtn btn-icon-label" @onclick="NewAccount" title="New account" aria-label="New account">
+    <span class="googleIcon" aria-hidden="true">account_balance_wallet</span>
+    <span class="btn-label">New account</span>
+</button>
 
 @code {
 

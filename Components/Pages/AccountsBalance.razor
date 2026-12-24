@@ -50,7 +50,10 @@
     </table>
 }
 
-<input class="myBtn googleIcon fsXXL" @onclick="NewTransaction" type="submit" title="New transaction" value="local_atm" />
+<button type="button" class="myBtn btn-icon-label" @onclick="NewTransaction" title="New transaction" aria-label="New transaction">
+    <span class="googleIcon" aria-hidden="true">local_atm</span>
+    <span class="btn-label">New transaction</span>
+</button>
 
 @code {
 

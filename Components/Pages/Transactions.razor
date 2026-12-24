@@ -60,13 +60,31 @@
 
         <!-- Quick Date Presets -->
         <div class="bottomspace date-presets-container">
-            <button type="button" class="googleIcon" title="This Month" @onclick="SetThisMonth">calendar_month</button>
-            <button type="button" class="googleIcon" title="Previous Month" @onclick="SetPreviousMonth">navigate_before</button>
-            <button type="button" class="googleIcon" title="Next Month" @onclick="SetNextMonth">navigate_next</button>
+            <button type="button" class="btn-icon-label" title="This Month" aria-label="This Month" @onclick="SetThisMonth">
+                <span class="googleIcon" aria-hidden="true">calendar_month</span>
+                <span class="btn-label">This Month</span>
+            </button>
+            <button type="button" class="btn-icon-label" title="Previous Month" aria-label="Previous Month" @onclick="SetPreviousMonth">
+                <span class="googleIcon" aria-hidden="true">navigate_before</span>
+                <span class="btn-label">Previous Month</span>
+            </button>
+            <button type="button" class="btn-icon-label" title="Next Month" aria-label="Next Month" @onclick="SetNextMonth">
+                <span class="googleIcon" aria-hidden="true">navigate_next</span>
+                <span class="btn-label">Next Month</span>
+            </button>
 
-            <button type="button" class="googleIcon" title="This Year" @onclick="SetThisYear">calendar_today</button>
-            <button type="button" class="googleIcon" title="Previous Year" @onclick="SetPreviousYear">fast_rewind</button>
-            <button type="button" class="googleIcon" title="Next Year" @onclick="SetNextYear">fast_forward</button>
+            <button type="button" class="btn-icon-label" title="This Year" aria-label="This Year" @onclick="SetThisYear">
+                <span class="googleIcon" aria-hidden="true">calendar_today</span>
+                <span class="btn-label">This Year</span>
+            </button>
+            <button type="button" class="btn-icon-label" title="Previous Year" aria-label="Previous Year" @onclick="SetPreviousYear">
+                <span class="googleIcon" aria-hidden="true">fast_rewind</span>
+                <span class="btn-label">Previous Year</span>
+            </button>
+            <button type="button" class="btn-icon-label" title="Next Year" aria-label="Next Year" @onclick="SetNextYear">
+                <span class="googleIcon" aria-hidden="true">fast_forward</span>
+                <span class="btn-label">Next Year</span>
+            </button>
         </div>
 
         <!-- Amount -->
@@ -110,13 +128,22 @@
     </div>
 
     <!-- Buttons -->
-    <div class="divSpaceBetween">
+    <div class="divSpaceBetween filter-actions-container">
         <div>
-            <button @onclick="ApplyFilters" title="Apply the selected filters">Apply filters</button>
+            <button type="button" class="btn-icon-label" @onclick="ApplyFilters" title="Apply filters" aria-label="Apply filters">
+                <span class="googleIcon" aria-hidden="true">search</span>
+                <span class="btn-label">Search</span>
+            </button>
         </div>
         <div>
-            <button @onclick="ClearViewAndFilters" title="Clear the view and all applied filters">Clear view & filters</button>
-            <button @onclick="ClearFilters" title="Clear all applied filters">Clear filters</button>
+            <button type="button" class="btn-icon-label" @onclick="ClearViewAndFilters" title="Reset view and clear all filters" aria-label="Reset view and clear all filters">
+                <span class="googleIcon" aria-hidden="true">restart_alt</span>
+                <span class="btn-label">Reset view &amp; filters</span>
+            </button>
+            <button type="button" class="btn-icon-label" @onclick="ClearFilters" title="Clear filters" aria-label="Clear filters">
+                <span class="googleIcon" aria-hidden="true">filter_alt_off</span>
+                <span class="btn-label">Clear filters</span>
+            </button>
         </div>
     </div>
 </div>
@@ -199,7 +226,10 @@
     };
 </script>
 
-<input class="myBtn googleIcon fsXXL" @onclick="NewTransaction" type="submit" title="New transaction" value="local_atm" />
+<button type="button" class="myBtn btn-icon-label" @onclick="NewTransaction" title="New transaction" aria-label="New transaction">
+    <span class="googleIcon" aria-hidden="true">local_atm</span>
+    <span class="btn-label">New transaction</span>
+</button>
 
 @code {
 
