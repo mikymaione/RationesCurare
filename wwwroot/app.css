@@ -7,80 +7,56 @@ You should have received a copy of the GNU General Public License along with thi
 */
 
 /* ==========================================================================
-   Design Tokens (Light default & Dark mode)
+   Design Tokens (6 colori base per tema + derivati)
    ========================================================================== */
 
 :root {
     color-scheme: light;
 
+    /* 6 colori base */
     --brand: #F79E10;
-    --brand-text: #945200;
-    --brand-ink: #161412;
-
     --bg: #FBF9F5;
-    --surface: #FFFFFF;
-    --surface-alt: #F1ECE2;
-    --control-bg: #F1ECE2;
+    --surface: #ECE5D8;
     --text: #161412;
-    --muted: #575049;
-
-    --border: #161412;
-    --border-hover: #161412;
-    --shadow: #161412;
-    --shadow-hover: #161412;
-
-    --accent-bg: #161412;
-    --accent-fg: #FBF9F5;
-    --accent-border: #161412;
-
-    --header-bg: #161412;
-    --header-fg: #FBF9F5;
-
     --good: #0F6B3E;
     --bad: #B42318;
-    --invalid-bg: #FDE8E6;
+
+    /* Derivati (0 nuovi hex) */
+    --brand-text: color-mix(in srgb, var(--brand) 50%, var(--text));
+    --brand-ink: var(--text);
+    --muted: color-mix(in srgb, var(--text) 72%, var(--bg));
+    --border: var(--text);
+    --header-bg: var(--text);
+    --header-fg: var(--bg);
+    --invalid-bg: color-mix(in srgb, var(--bad) 14%, var(--bg));
 
     --bar-good: var(--good);
     --bar-bad: var(--bad);
-    --chart-label: var(--muted);
-    --chart-datalabel: var(--text);
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
 
+        /* 6 colori base */
         --brand: #F79E10;
-        --brand-text: #F79E10;
-        --brand-ink: #161412;
-
         --bg: #1A1714;
-        --surface: #25211D;
-        --surface-alt: #25211D;
-        --control-bg: #25211D;
+        --surface: #2B2621;
         --text: #F5F0E8;
-        --muted: #B8AEA2;
-
-        --border: #6E6459;
-        --border-hover: #F79E10;
-        --shadow: #6E6459;
-        --shadow-hover: #F5F0E8;
-
-        --accent-bg: #F5F0E8;
-        --accent-fg: #161412;
-        --accent-border: #F5F0E8;
-
-        --header-bg: #0D0B09;
-        --header-fg: #F5F0E8;
-
         --good: #5CE092;
         --bad: #FF7A70;
-        --invalid-bg: #3D1D1A;
+
+        /* Derivati (0 nuovi hex) */
+        --brand-text: var(--brand);
+        --brand-ink: var(--bg);
+        --muted: color-mix(in srgb, var(--text) 65%, var(--bg));
+        --border: color-mix(in srgb, var(--text) 45%, var(--bg));
+        --header-bg: var(--bg);
+        --header-fg: var(--text);
+        --invalid-bg: color-mix(in srgb, var(--bad) 22%, var(--bg));
 
         --bar-good: var(--good);
         --bar-bad: var(--bad);
-        --chart-label: var(--muted);
-        --chart-datalabel: var(--text);
     }
 }
 
@@ -321,11 +297,11 @@ a:hover {
     font-weight: bold;
     text-decoration: none;
     white-space: nowrap;
-    background-color: var(--control-bg);
+    background-color: var(--surface);
     color: var(--text);
     border: 2px solid var(--border);
     border-radius: 0;
-    box-shadow: 3px 3px 0 var(--shadow);
+    box-shadow: 3px 3px 0 var(--border);
     transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
 }
 
@@ -342,17 +318,17 @@ a:hover {
 .menu a:hover {
     background-color: var(--brand);
     color: var(--brand-ink);
-    border-color: var(--border-hover);
-    box-shadow: 3px 3px 0 var(--shadow-hover);
+    border-color: var(--text);
+    box-shadow: 3px 3px 0 var(--text);
 }
 
 .menu a.active,
 .menu a.active:link,
 .menu a.active:visited,
 .menu a.active:hover {
-    background-color: var(--accent-bg);
-    color: var(--accent-fg);
-    border-color: var(--accent-border);
+    background-color: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
     box-shadow: 3px 3px 0 var(--brand);
 }
 
@@ -397,11 +373,11 @@ input[type='submit']:where(:not(.myBtn)) {
     font-family: 'Ubuntu Mono';
     font-size: large;
     font-weight: bold;
-    background-color: var(--control-bg);
+    background-color: var(--surface);
     color: var(--text);
     border: 2px solid var(--border);
     border-radius: 0;
-    box-shadow: 3px 3px 0 var(--shadow);
+    box-shadow: 3px 3px 0 var(--border);
     cursor: pointer;
     transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
 }
@@ -410,15 +386,15 @@ button:where(:not(.myBtn)):hover:not(:disabled):not(.is-busy):not(.is-locked),
 input[type='submit']:where(:not(.myBtn)):hover:not(:disabled) {
     background-color: var(--brand);
     color: var(--brand-ink);
-    border-color: var(--border-hover);
-    box-shadow: 3px 3px 0 var(--shadow-hover);
+    border-color: var(--text);
+    box-shadow: 3px 3px 0 var(--text);
 }
 
 button.btn-primary,
 input[type='submit'].btn-primary {
-    background-color: var(--accent-bg);
-    color: var(--accent-fg);
-    border-color: var(--accent-border);
+    background-color: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
     box-shadow: 3px 3px 0 var(--brand);
 }
 
@@ -426,8 +402,8 @@ button.btn-primary:hover:not(:disabled):not(.is-busy):not(.is-locked),
 input[type='submit'].btn-primary:hover:not(:disabled) {
     background-color: var(--brand);
     color: var(--brand-ink);
-    border-color: var(--border-hover);
-    box-shadow: 3px 3px 0 var(--shadow-hover);
+    border-color: var(--text);
+    box-shadow: 3px 3px 0 var(--text);
 }
 
 button:where(:not(.myBtn)):active:not(:disabled):not(.is-busy):not(.is-locked),
@@ -645,9 +621,9 @@ input:user-invalid {
     padding: 0;
     line-height: 1;
     font-size: xx-large !important;
-    background-color: var(--accent-bg);
-    color: var(--accent-fg);
-    border: 2px solid var(--accent-border);
+    background-color: var(--text);
+    color: var(--bg);
+    border: 2px solid var(--text);
     border-radius: 0;
     box-shadow: 4px 4px 0 var(--brand);
     cursor: pointer;
@@ -661,8 +637,8 @@ input:user-invalid {
 .myBtn:hover {
     background-color: var(--brand);
     color: var(--brand-ink);
-    border-color: var(--border-hover);
-    box-shadow: 4px 4px 0 var(--shadow-hover);
+    border-color: var(--text);
+    box-shadow: 4px 4px 0 var(--text);
 }
 
 .myBtn:active {
@@ -741,7 +717,11 @@ tbody tr {
 }
 
 tbody tr:nth-child(odd) {
-    background-color: var(--surface-alt);
+    background-color: var(--surface);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--bg);
 }
 
 tbody tr a {
@@ -870,11 +850,11 @@ div.awesomplete ul li[aria-selected="true"] mark {
 .apexcharts-xaxis-label,
 .apexcharts-yaxis-label,
 .apexcharts-legend-text {
-    fill: var(--chart-label) !important;
+    fill: var(--muted) !important;
 }
 
 .apexcharts-datalabel {
-    fill: var(--chart-datalabel) !important;
+    fill: var(--text) !important;
 }
 
 .apexcharts-gridline {
@@ -916,10 +896,10 @@ div.awesomplete ul li[aria-selected="true"] mark {
     width: 28px !important;
     height: 28px !important;
     padding: 0 !important;
-    background: var(--control-bg) !important;
+    background: var(--surface) !important;
     border: 2px solid var(--border) !important;
     border-radius: 0 !important;
-    box-shadow: 2px 2px 0 var(--shadow) !important;
+    box-shadow: 2px 2px 0 var(--border) !important;
 }
 
 .apexcharts-menu-icon svg {
@@ -930,7 +910,7 @@ div.awesomplete ul li[aria-selected="true"] mark {
 .apexcharts-theme-light .apexcharts-menu-icon:hover,
 .apexcharts-theme-dark .apexcharts-menu-icon:hover {
     background: var(--brand) !important;
-    border-color: var(--border-hover) !important;
+    border-color: var(--text) !important;
 }
 
 .apexcharts-menu-icon:hover svg,
@@ -946,7 +926,7 @@ div.awesomplete ul li[aria-selected="true"] mark {
     color: var(--text) !important;
     border: 2px solid var(--border) !important;
     border-radius: 0 !important;
-    box-shadow: 3px 3px 0 var(--shadow) !important;
+    box-shadow: 3px 3px 0 var(--border) !important;
     padding: 0 !important;
 }
 
