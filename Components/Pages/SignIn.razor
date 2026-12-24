@@ -1,6 +1,8 @@
 @page "/signin"
 
 @using System.IO
+@using System.Security.Cryptography
+@using System.Text
 @using Microsoft.AspNetCore.Components.Authorization
 @using RationesCurare.Components.Widgets
 
@@ -41,9 +43,19 @@
 </div>
 
 <div class="bottomspace">
-    <WaitButton Text="Sign In" WaitText="Signing in..." DoAction="HandleLogin" />        
-    <a href="/signup"><button type="button">Sign Up</button></a>
-    <a href="/"><button type="button">Go Back</button></a>
+    <WaitButton Text="Sign In" WaitText="Signing in..." Icon="login" DoAction="HandleLogin" />
+    <a href="/signup">
+        <button type="button" class="btn-icon-label">
+            <span class="googleIcon" aria-hidden="true">person_add</span>
+            <span class="btn-label">Sign Up</span>
+        </button>
+    </a>
+    <a href="/">
+        <button type="button" class="btn-icon-label">
+            <span class="googleIcon" aria-hidden="true">arrow_back</span>
+            <span class="btn-label">Go Back</span>
+        </button>
+    </a>
 </div>
 
 @if (!string.IsNullOrEmpty(errorMessage))
@@ -66,11 +78,9 @@
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         var user = authState.User;
 
+        // Se è già autenticato grazie al "Remember Me", lo mandiamo direttamente alla Home interna
         if (user.Identity?.IsAuthenticated == true)
-        {
-            // Se è già autenticato grazie al "Remember Me", lo mandiamo direttamente alla Home interna
             Navigation.NavigateTo("/balance");
-        }
     }
     
     private async Task HandleLogin()
@@ -95,13 +105,18 @@
 
         try
         {
-            var storedPsw = await File
-                .ReadLinesAsync(pswPath)
-                .FirstOrDefaultAsync();
+            using var reader = File.OpenText(pswPath);
+            var storedPsw = await reader.ReadLineAsync();
 
-            if (storedPsw != password)
+            if (
+                string.IsNullOrEmpty(storedPsw)
+                || !CryptographicOperations.FixedTimeEquals(
+                    Encoding.UTF8.GetBytes(storedPsw),
+                    Encoding.UTF8.GetBytes(password)
+                )
+            )
             {
-                errorMessage = $"Wrong credentials! the password is {storedPsw}";
+                errorMessage = "Wrong credentials!";
                 return;
             }
 
@@ -113,4 +128,5 @@
             errorMessage = $"Error during sign in: {ex.Message}";
         }
     }
+    
 }

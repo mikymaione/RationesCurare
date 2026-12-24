@@ -13,14 +13,20 @@
         data-wait-btn="true"
         data-confirm="@ConfirmMessage"
         @onclick="HandleClick">
-    <span class="wb-idle">@Text</span>
+    <span class="wb-idle">
+        @if (!string.IsNullOrWhiteSpace(Icon))
+        {
+            <span class="googleIcon" aria-hidden="true">@Icon</span>
+        }
+        @Text
+    </span>
     <span class="wb-wait">
         <span class="small googleIcon">hourglass_top</span>@WaitText
     </span>
 </button>
 
 @code {
-    
+
     [EditorRequired]
     [Parameter]
     public string Text { get; set; } = string.Empty;
@@ -28,6 +34,9 @@
     [EditorRequired]
     [Parameter]
     public string WaitText { get; set; } = string.Empty;
+
+    [Parameter]
+    public string? Icon { get; set; }
 
     [Parameter]
     public EventCallback DoAction { get; set; }
@@ -57,7 +66,7 @@
         NavigationManager.LocationChanged += OnLocationChanged;
 
     private void OnLocationChanged(object? sender, LocationChangedEventArgs e) =>
-        hasNavigated = true;    
+        hasNavigated = true;
 
     private async Task HandleClick()
     {

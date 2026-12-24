@@ -66,8 +66,13 @@
 </div>
 
 <div class="bottomspace">
-    <WaitButton Text="Sign Up" WaitText="Signing up..." DoAction="HandleSignUp" />
-    <a href="/signin"><button type="button">Go Back</button></a>
+    <WaitButton Text="Sign Up" WaitText="Signing up..." Icon="person_add" DoAction="HandleSignUp" />
+    <a href="/signin">
+        <button type="button" class="btn-icon-label">
+            <span class="googleIcon" aria-hidden="true">arrow_back</span>
+            <span class="btn-label">Go Back</span>
+        </button>
+    </a>
 </div>
 
 @if (!string.IsNullOrEmpty(errorMessage))

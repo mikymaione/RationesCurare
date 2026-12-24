@@ -51,10 +51,16 @@
 
     @if (isInstallable)
     {
-        <button id="butInstall" type="button" class="bottomspace" @onclick="TriggerInstallPrompt">Install the app on your device</button>
+        <button id="butInstall" type="button" class="bottomspace btn-icon-label" @onclick="TriggerInstallPrompt">
+            <span class="googleIcon" aria-hidden="true">install_desktop</span>
+            <span class="btn-label">Install the app on your device</span>
+        </button>
     }
 
-    <button type="button" class="bottomspace" @onclick="NavigateToLogin">Access RationesCurare</button>
+    <button type="button" class="bottomspace btn-icon-label btn-primary" @onclick="NavigateToLogin">
+        <span class="googleIcon" aria-hidden="true">login</span>
+        <span class="btn-label">Access RationesCurare</span>
+    </button>
 </section>
 
 @code {

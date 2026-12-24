@@ -39,10 +39,10 @@ else
     </div>
 
     <div class="divSpaceBetween">
-        <WaitButton Text="Save" WaitText="Saving..." DoAction="SaveAccount" />
+        <WaitButton Text="Save" WaitText="Saving..." Icon="save" CssClass="btn-primary" DoAction="SaveAccount" />
         @if (!NewRecord)
         {
-            <WaitButton Text="Delete" WaitText="Deleting..." DoAction="DeleteAccount" />
+            <WaitButton Text="Delete" WaitText="Deleting..." Icon="delete" DoAction="DeleteAccount" />
         }
     </div>
 </form>
@@ -67,10 +67,8 @@ else
     private bool NewRecord =>
         string.IsNullOrEmpty(account);
 
-    protected override async Task OnParametersSetAsync()
-    {
-        await LoadAccount();
-    }  
+    protected override Task OnParametersSetAsync() =>
+        LoadAccount();
 
     private async Task LoadAccount()
     {

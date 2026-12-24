@@ -193,6 +193,11 @@ a:hover {
     margin-bottom: 1rem;
 }
 
+.bottomspace .btn-icon-label {
+    padding: 0.45rem 1rem;
+    gap: 0.35rem;
+}
+
 .nw {
     white-space: nowrap;
 }
@@ -369,7 +374,9 @@ a:hover {
 button:where(:not(.myBtn)),
 input[type='submit']:where(:not(.myBtn)) {
     box-sizing: border-box;
-    padding: 0.45rem 1rem;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    vertical-align: middle;
     font-family: 'Ubuntu Mono';
     font-size: large;
     font-weight: bold;
@@ -380,6 +387,14 @@ input[type='submit']:where(:not(.myBtn)) {
     box-shadow: 3px 3px 0 var(--border);
     cursor: pointer;
     transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
+}
+
+.wait-btn .wb-idle .googleIcon,
+.wait-btn .wb-wait .googleIcon,
+.btn-icon-label .googleIcon {
+    line-height: 1;
+    font-size: 1.15em;
+    font-feature-settings: 'liga';
 }
 
 button:where(:not(.myBtn)):hover:not(:disabled):not(.is-busy):not(.is-locked),

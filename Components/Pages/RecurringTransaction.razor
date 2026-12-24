@@ -91,10 +91,10 @@ else
 </div>
 
 <div class="divSpaceBetween">
-    <WaitButton Text="Save" WaitText="Saving..." DoAction="SaveTransaction" />
+    <WaitButton Text="Save" WaitText="Saving..." Icon="save" CssClass="btn-primary" DoAction="SaveTransaction" />
     @if (id > -1)
     {
-        <WaitButton Text="Delete" WaitText="Deleting..." DoAction="DeleteTransaction" />
+        <WaitButton Text="Delete" WaitText="Deleting..." Icon="delete" DoAction="DeleteTransaction" />
     }
 </div>
 
