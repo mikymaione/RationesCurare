@@ -658,10 +658,10 @@
         }
     }
 
-    private async Task ClearViewAndFilters() =>
+    private Task ClearViewAndFilters() =>
         ClearFilters(clearView: true);
 
-    private async Task ClearFilters() =>
+    private Task ClearFilters() =>
         ClearFilters(clearView: false);
 
     private async Task ClearFilters(bool clearView)
