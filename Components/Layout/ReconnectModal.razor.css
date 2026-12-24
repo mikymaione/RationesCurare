@@ -5,6 +5,8 @@
     font-size: xx-large;
     color: #F79E10;
     text-align: center;
+    line-height: 1;
+    font-feature-settings: 'liga';
 }
 
 /* Nasconde tutto di default */
@@ -13,26 +15,23 @@
 .components-reconnect-repeated-attempt-visible,
 .components-reconnect-failed-visible,
 .components-pause-visible,
-.components-resume-failed-visible,
-.components-rejoining-animation {
+.components-resume-failed-visible {
     display: none !important;
 }
 
-/* Mostra gli elementi in maniera selettiva:
-   Evita la sovrapposizione escludendo le altre classi quando una è attiva.
-*/
+/* Mostra gli elementi in maniera selettiva evitando sovrapposizioni */
 
-/* STATO 1: Primo tentativo (Mostra solo se NON è in retrying o failed) */
-#components-reconnect-modal.components-reconnect-show:not(.components-reconnect-retrying):not(.components-reconnect-failed) .components-reconnect-first-attempt-visible {
+/* STATO 1: Primo tentativo */
+#components-reconnect-modal.components-reconnect-show:not(.components-reconnect-retrying):not(.components-reconnect-failed):not(.components-reconnect-paused):not(.components-reconnect-resume-failed) .components-reconnect-first-attempt-visible {
     display: block !important;
 }
 
-/* STATO 2: Tentativi ripetuti con countdown (Esclude lo show iniziale) */
+/* STATO 2: Tentativi ripetuti con countdown */
 #components-reconnect-modal.components-reconnect-retrying:not(.components-reconnect-failed) .components-reconnect-repeated-attempt-visible {
     display: block !important;
 }
 
-/* STATO 3: Connessione fallita (Quando fermi dotnet watch, mostra solo il blocco failed) */
+/* STATO 3: Connessione fallita */
 #components-reconnect-modal.components-reconnect-failed .components-reconnect-failed-visible {
     display: block !important;
 }
@@ -48,34 +47,33 @@
 }
 
 /* ==========================================================================
-   Struttura del Dialog (Conforme al Tema RationesCurare)
+   Struttura del Dialog (Conforme al Tema Neo-Brutalista di app.css)
    ========================================================================== */
 #components-reconnect-modal {
-    width: 22rem;
-    margin: 25vh auto;
+    box-sizing: border-box;
+    width: min(22rem, calc(100vw - 2rem));
+    margin: auto;
     padding: 2rem;
-    border: 1px outset #F79E10;
-    /* Bordo arancione netto in stile bottoni app.css */
+    border: 2px solid #000;
     border-radius: 0;
-    /* Rimosso l'arrotondamento per uniformità */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    box-shadow: 5px 5px 0 #F79E10;
     opacity: 0;
     font-family: 'Ubuntu Mono';
     font-size: large;
     transition: display 0.5s allow-discrete, overlay 0.5s allow-discrete;
-    animation: components-reconnect-modal-fadeOutOpacity 0.5s both;
+    animation: components-reconnect-modal-fadeOutOpacity 0.4s both;
 
     &[open] {
-        animation: components-reconnect-modal-slideUp 1.2s cubic-bezier(.05, .89, .25, 1.02) 0.1s,
-            components-reconnect-modal-fadeInOpacity 0.4s ease-in-out 0.1s;
+        animation: components-reconnect-modal-slideUp 0.6s cubic-bezier(.05, .89, .25, 1.02) 0.05s,
+            components-reconnect-modal-fadeInOpacity 0.3s ease-in-out 0.05s;
         animation-fill-mode: both;
     }
 }
 
 /* Sfondo oscurato dietro al modal */
 #components-reconnect-modal::backdrop {
-    background-color: rgba(0, 0, 0, 0.6);
-    animation: components-reconnect-modal-fadeInOpacity 0.4s ease-in-out;
+    background-color: rgba(0, 0, 0, 0.65);
+    animation: components-reconnect-modal-fadeInOpacity 0.3s ease-in-out;
     opacity: 1;
 }
 
@@ -93,16 +91,29 @@
 }
 
 /* ==========================================================================
-   Pulsanti (Uniformati allo stile dei bottoni dell'applicazione)
+   Pulsanti (Uniformati ai bottoni di app.css)
    ========================================================================== */
 #components-reconnect-modal button {
+    box-sizing: border-box;
+    padding: 0.45rem 1.25rem;
     font-family: 'Ubuntu Mono';
     font-size: large;
-    cursor: pointer;
-    box-sizing: border-box;
-    border: 1px outset #F79E10;
+    font-weight: bold;
+    border: 2px solid #000;
     border-radius: 0;
-    padding: 6px 24px;
+    box-shadow: 3px 3px 0 #000;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
+}
+
+#components-reconnect-modal button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 transparent;
+}
+
+#components-reconnect-modal button:focus-visible {
+    outline: 2px solid #F79E10;
+    outline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -115,7 +126,7 @@
     }
 
     #components-reconnect-modal button {
-        background: #f0f0f0;
+        background-color: #f0f0f0;
         color: black;
     }
 
@@ -127,18 +138,19 @@
 
 @media (prefers-color-scheme: dark) {
     #components-reconnect-modal {
-        background-color: #333333;
-        color: #FFFFFF;
+        background-color: #333;
+        color: #FFF;
     }
 
     #components-reconnect-modal button {
-        background: #474747;
-        color: #FFFFFF;
+        background-color: #474747;
+        color: #FFF;
     }
 
     #components-reconnect-modal button:hover {
         background-color: #F79E10;
         color: black;
+        box-shadow: 3px 3px 0 #FFF;
     }
 }
 
@@ -174,3 +186,7 @@
         opacity: 0;
     }
 }
+
+```[cite: 4,
+5,
+6]

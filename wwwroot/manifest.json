@@ -4,7 +4,7 @@
 	"short_name": "RC",
 	"description": "An open-source software for the management of the personal economy",
 	"display": "standalone",
-	"theme_color": "#F79E10",
+	"theme_color": "#000000",
 	"background_color": "#F79E10",
 	"lang": "en",
 	"dir": "ltr",
