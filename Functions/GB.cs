@@ -4,6 +4,17 @@ namespace RationesCurare.Functions;
 
 public static class GB
 {
+    public static string FormatError(Exception? ex)
+    {
+        if (ex is null)
+            return string.Empty;
+
+        var inner = ex.InnerException?.Message;
+        
+        return string.IsNullOrWhiteSpace(inner)
+            ? ex.Message
+            : $"{ex.Message}: {inner}";
+    }
 
     public static string? ToDate(DateTime? d) =>
         d?.ToString("d");

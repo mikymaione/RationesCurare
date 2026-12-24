@@ -1,0 +1,12 @@
+@if (!string.IsNullOrWhiteSpace(error))
+{
+    <section class="mytextcolor giustificato" role="alert" aria-live="polite">
+        <h3>Error</h3>
+        <em>@error</em>
+    </section>
+}
+
+@code {
+    [Parameter]
+    public string? error { get; set; }
+}

@@ -58,12 +58,7 @@
     </a>
 </div>
 
-@if (!string.IsNullOrEmpty(errorMessage))
-{
-    <div>
-        <em>@errorMessage</em>
-    </div>
-}
+<ErrorText error="@errorMessage" />
 
 @code {
     private string? email, password, errorMessage;    

@@ -96,11 +96,7 @@ else
     <p>@(string.IsNullOrEmpty(category) ? string.Empty : $"{category}:") @description</p>
 }
 
-@if (!string.IsNullOrEmpty(error))
-{
-    <h3 class="mytextcolor">Error</h3>
-    <p class="mytextcolor giustificato">@error</p>
-}
+<ErrorText error="@error" />
 
 @code {
 
@@ -282,7 +278,7 @@ else
         {
             // Rollback on error
             await transaction.RollbackAsync();
-            error = $"{ex.Message}: {ex.InnerException?.Message}";
+            error = GB.FormatError(ex);
         }
 
         loading = false;
@@ -350,7 +346,7 @@ else
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
-            error = $"{ex.Message}: {ex.InnerException?.Message}";
+            error = GB.FormatError(ex);
         }
 
         loading = false;

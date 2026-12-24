@@ -107,6 +107,8 @@ else
     }
 }
 
+<ErrorText error="@error" />
+
 @code {
 
     [Parameter]
@@ -128,6 +130,7 @@ else
     private DateTime? Scadenza;
     private bool hasExpiration;
 
+    private string error = string.Empty;
     private bool loading;
     
     private string returnUrl = "/recurring/";
@@ -218,43 +221,53 @@ else
             return;
 
         loading = true;
+        error = string.Empty;
 
-        var t = id > -1
-            ? await Db.MovimentiTempos
-                .FirstOrDefaultAsync(m => m.Id == id.Value)
-                ?? throw new Exception("Recurring transaction not found")
-            : new();
-
-        t.Soldi = Soldi is null or 0
-            ? throw new Exception("Transaction amount cannot be 0")
-            : Soldi.Value;
-        t.Tipo = Tipo ?? throw new Exception("From Account is required");        
-        t.Descrizione = Descrizione ?? throw new Exception("Description is required");
-        t.MacroArea = MacroArea ?? throw new Exception("Category is required");
-        t.Nome = Nome ?? throw new Exception("Author is required");
-        t.Scadenza = Scadenza;
-        t.TipoGiorniMese = TipoGiorniMese ?? throw new Exception("Periodicity is required");
-        
-        if (t.IsGiornaliero)
+        try
         {
-            t.PartendoDalGiorno = Data;
-            t.GiornoDelMese = null;
-            t.NumeroGiorni = NumeroGiorni;
+            var t = id > -1
+                ? await Db.MovimentiTempos
+                    .FirstOrDefaultAsync(m => m.Id == id.Value)
+                    ?? throw new Exception("Recurring transaction not found")
+                : new();
+
+            t.Soldi = Soldi is null or 0
+                ? throw new Exception("Transaction amount cannot be 0")
+                : Soldi.Value;
+            t.Tipo = Tipo ?? throw new Exception("From Account is required");        
+            t.Descrizione = Descrizione ?? throw new Exception("Description is required");
+            t.MacroArea = MacroArea ?? throw new Exception("Category is required");
+            t.Nome = Nome ?? throw new Exception("Author is required");
+            t.Scadenza = Scadenza;
+            t.TipoGiorniMese = TipoGiorniMese ?? throw new Exception("Periodicity is required");
+            
+            if (t.IsGiornaliero)
+            {
+                t.PartendoDalGiorno = Data;
+                t.GiornoDelMese = null;
+                t.NumeroGiorni = NumeroGiorni;
+            }
+            else
+            {
+                t.PartendoDalGiorno = null;
+                t.GiornoDelMese = Data;
+                t.NumeroGiorni = null;
+            }
+
+            if (id > -1)
+                Db.MovimentiTempos.Update(t);
+            else
+                Db.MovimentiTempos.Add(t);
+
+            await Db.SaveChangesAsync();
+            NavigationManager.NavigateTo(returnUrl);
         }
-        else
+        catch (Exception ex)
         {
-            t.PartendoDalGiorno = null;
-            t.GiornoDelMese = Data;
-            t.NumeroGiorni = null;
-        }
+            error = GB.FormatError(ex);
+        }        
 
-        if (id > -1)
-            Db.MovimentiTempos.Update(t);
-        else
-            Db.MovimentiTempos.Add(t);
-
-        await Db.SaveChangesAsync();
-        NavigationManager.NavigateTo(returnUrl);
+        loading = false;
     }
 
     private async Task DeleteTransaction()
@@ -263,6 +276,7 @@ else
             return;
         
         loading = true;
+        error = string.Empty;
 
         if (id > -1)
         {
@@ -276,24 +290,29 @@ else
             var confermato = await JS.InvokeAsync<bool>("confirm", message);
             
             if (confermato)
-            {
-                var transaction = await Db.MovimentiTempos.FindAsync(id.Value)
-                    ?? throw new Exception("Recurring transaction not found");
-
-                if (hasMovimenti)
+                try
                 {
-                    transaction.Scadenza = DateTime.Now;
-                    Db.MovimentiTempos.Update(transaction);
-                }
-                else
-                {
-                    Db.MovimentiTempos.Remove(transaction);
-                }
+                    var transaction = await Db.MovimentiTempos.FindAsync(id.Value)
+                        ?? throw new Exception("Recurring transaction not found");
 
-                await Db.SaveChangesAsync();
-                
-                NavigationManager.NavigateTo(returnUrl);
-            }
+                    if (hasMovimenti)
+                    {
+                        transaction.Scadenza = DateTime.Now;
+                        Db.MovimentiTempos.Update(transaction);
+                    }
+                    else
+                    {
+                        Db.MovimentiTempos.Remove(transaction);
+                    }
+
+                    await Db.SaveChangesAsync();
+                    
+                    NavigationManager.NavigateTo(returnUrl);
+                }
+                catch (Exception ex)
+                {
+                    error = GB.FormatError(ex);
+                }   
         }
 
         loading = false;
