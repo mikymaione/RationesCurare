@@ -1,15 +1,154 @@
 /*
 RationesCurare - Gestione piccola contabilità
 Copyright (C) 2008 [MAIONE MIKΨ]
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. 
-You should have received a copy of the GNU General Public License along with this program. If not, see http://www.gnu.org/licenses/. 
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+You should have received a copy of the GNU General Public License along with this program. If not, see http://www.gnu.org/licenses/.
 */
+
+/* ==========================================================================
+   Base & Reset
+   ========================================================================== */
 
 html {
     scrollbar-color: #F79E10 Canvas;
     accent-color: #F79E10;
 }
+
+body {
+    max-width: 1024px;
+    margin: auto;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    font-family: 'Ubuntu Mono';
+    font-size: large;
+    accent-color: #F79E10;
+}
+
+:focus-visible {
+    outline-color: #F79E10;
+}
+
+::selection {
+    background-color: #F79E10;
+}
+
+::marker {
+    color: #F79E10;
+}
+
+:is(::-webkit-calendar-picker-indicator,
+    ::-webkit-clear-button,
+    ::-webkit-inner-spin-button,
+    ::-webkit-outer-spin-button) {
+    color: #F79E10;
+}
+
+@media (prefers-color-scheme: light) {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .disab figcaption,
+    h2,
+    h3,
+    ruby {
+        color: #464453;
+    }
+
+    em,
+    a:link,
+    a:visited {
+        color: #F79E10;
+    }
+
+    a:active,
+    a:hover {
+        color: black;
+    }
+
+    .not-active {
+        text-decoration: none;
+        color: #464453 !important;
+    }
+
+    tbody tr:nth-child(odd) {
+        background-color: #f0f0f0;
+    }
+
+    .trLabelC {
+        color: #464453;
+    }
+
+    .moneyNeutro {
+        color: #000000;
+    }
+
+    .moneyGood {
+        color: #005000;
+    }
+
+    .moneyBad {
+        color: #640000;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #333;
+        color: #FFF;
+    }
+
+    .disab figcaption,
+    h2,
+    h3,
+    ruby {
+        color: #F2F2F2;
+    }
+
+    em,
+    a:link,
+    a:visited {
+        color: #F79E10;
+    }
+
+    a:active,
+    a:hover {
+        color: #FFF;
+    }
+
+    .not-active {
+        text-decoration: none;
+        color: #FFF !important;
+    }
+
+    tbody tr:nth-child(odd) {
+        background-color: #474747;
+    }
+
+    .trLabelC {
+        color: white;
+    }
+
+    .moneyNeutro {
+        color: #FFFFFF;
+    }
+
+    .moneyGood {
+        color: #DCFFDC;
+    }
+
+    .moneyBad {
+        color: #FFB4B4;
+    }
+}
+
+/* ==========================================================================
+   Utility & Layout
+   ========================================================================== */
 
 .nopointer {
     cursor: initial !important;
@@ -44,22 +183,7 @@ html {
     color: #F79E10;
 }
 
-:focus-visible {
-    outline-color: #F79E10;
-}
-
-::selection {
-    background-color: #F79E10;
-}
-
-::marker {
-    color: #F79E10;
-}
-
-:is( ::-webkit-calendar-picker-indicator,
-    ::-webkit-clear-button,
-    ::-webkit-inner-spin-button,
-    ::-webkit-outer-spin-button) {
+.trLabel {
     color: #F79E10;
 }
 
@@ -71,61 +195,52 @@ html {
     white-space: nowrap;
 }
 
-body {
-    max-width: 1024px;
-    margin: auto;
-    margin-bottom: 1rem;
-    padding: 1rem;
-    overflow-x: hidden;
-    overflow-y: scroll;
-    font-family: 'Ubuntu Mono';
+.fsInit {
+    font-size: initial !important;
+}
+
+.fsXXL {
+    font-size: xx-large !important;
+}
+
+.giustificato {
+    text-align: justify;
+    text-justify: inter-character;
+    hyphens: auto;
+}
+
+.noGiustificato {
+    text-align: start !important;
+    text-justify: none !important;
+    hyphens: none !important;
+}
+
+.img-max-size {
+    max-width: 100%;
+    height: auto;
+}
+
+.noWidth {
+    width: auto !important;
+}
+
+.descrizione {
+    width: 100%;
+}
+
+.googleIcon {
+    font-family: 'Material Icons';
+}
+
+.cp {
+    cursor: pointer;
     font-size: large;
-    accent-color: #F79E10;
 }
 
-thead {
-    background-color: black;
-    color: white;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-}
-
-tfoot {
-    background-color: black;
-    color: white;
-    position: sticky;
-    bottom: 0;
-    z-index: 10;
-}
-
-tbody tr:hover {
+.cp:hover,
+.cp.active {
     background-color: #F79E10;
-}
-
-tbody tr {
-    cursor: pointer;
-}
-
-tbody tr a {
-    all: unset;
-    color: inherit;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-tbody tr:hover {
-    color: black !important;
-    background-color: #F79E10 !important;
-}
-
-tbody tr:hover span {
-    color: black;
-}
-
-
-button {
-    font-family: 'Ubuntu Mono';
+    font-weight: bold;
 }
 
 .div2Row {
@@ -146,47 +261,14 @@ button {
     box-sizing: border-box;
 }
 
-div.awesomplete {
-    display: inline;
-    margin-bottom: 0rem;
+.divSpaceBetween {
+    display: flex;
+    justify-content: space-between;
 }
 
-div.awesomplete ul {
-    width: calc(100vw - 30px);
-}
-
-div.awesomplete mark {
-    background: #F79E10;
-}
-
-div.awesomplete li:hover mark {
-    background: #F79E10;
-}
-
-div.awesomplete li[aria-selected="true"] mark {
-    background: #F79E10;
-}
-
-@media (prefers-color-scheme: dark) {
-
-    div.awesomplete ul,
-    div.awesomplete ul li {
-        background-color: #474747 !important;
-        color: #FFF !important;
-    }
-
-    div.awesomplete>ul:before {
-        background-color: #474747;
-    }
-}
-
-.fsInit {
-    font-size: initial !important;
-}
-
-.fsXXL {
-    font-size: xx-large !important;
-}
+/* ==========================================================================
+   Navigation (.menu)
+   ========================================================================== */
 
 .menu {
     display: flex;
@@ -291,6 +373,7 @@ div.awesomplete li[aria-selected="true"] mark {
 }
 
 @media (max-width: 745px) {
+
     .menu a,
     .menu a:link,
     .menu a:visited {
@@ -303,185 +386,136 @@ div.awesomplete li[aria-selected="true"] mark {
     }
 }
 
-.giustificato {
-    text-align: justify;
-    text-justify: inter-character;
-    hyphens: auto;
-}
-
-.noGiustificato {
-    text-align: start !important;
-    text-justify: none !important;
-    hyphens: none !important;
-}
-
-@media (prefers-color-scheme: light) {
-    body {
-        background: white;
-        color: black;
-    }
-
-    button {
-        background: #f0f0f0;
-        color: black;
-    }
-
-    input {
-        background: #f0f0f0;
-        color: black;
-    }
-
-    select {
-        background: #f0f0f0;
-        color: black;
-    }
-
-    .disab figcaption,
-    h2,
-    h3,
-    ruby {
-        color: #464453;
-    }
-
-    em,
-    a:link,
-    a:visited {
-        color: #F79E10;
-    }
-
-    a:active,
-    a:hover {
-        color: black;
-    }
-
-    .not-active {
-        text-decoration: none;
-        color: #464453 !important;
-    }
-
-    tbody tr:nth-child(odd) {
-        background-color: #f0f0f0;
-    }
-
-    .trLabelC {
-        color: #464453;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    body {
-        background: #333;
-        color: #FFF;
-    }
-
-    button {
-        background: #474747;
-        color: #FFF;
-    }
-
-    input {
-        background: #474747;
-        color: #FFF;
-    }
-
-    select {
-        background: #474747;
-        color: #FFF;
-    }
-
-    .disab figcaption,
-    h2,
-    h3,
-    ruby {
-        color: #F2F2F2;
-    }
-
-    em,
-    a:link,
-    a:visited {
-        color: #F79E10;
-    }
-
-    a:active,
-    a:hover {
-        color: black;
-    }
-
-    .not-active {
-        text-decoration: none;
-        color: #FFF !important;
-    }
-
-    tbody tr:nth-child(odd) {
-        background-color: #474747;
-    }
-
-    .trLabelC {
-        color: white;
-    }
-}
-
-.img-max-size {
-    max-width: 100%;
-    height: auto;
-}
+/* ==========================================================================
+   Buttons & Forms
+   ========================================================================== */
 
 .form-group:has(:required) label::after {
     content: "*";
     color: #F79E10;
 }
 
-.noWidth {
-    width: auto !important;
-}
-
-.cp {
-    cursor: pointer;
-    font-size: large;
-}
-
-.cp:hover {
-    background-color: #F79E10;
-    font-weight: bold;
-}
-
-.cp.active {
-    background-color: #F79E10;
-    font-weight: bold;
-}
-
-button {
-    cursor: pointer;
+button:where(:not(.myBtn)),
+input[type='submit']:where(:not(.myBtn)) {
     box-sizing: border-box;
-    border: 1px outset #F79E10;
-    border-radius: 0;
+    padding: 0.45rem 1rem;
+    font-family: 'Ubuntu Mono';
     font-size: large;
+    font-weight: bold;
+    background-color: #f0f0f0;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 #000;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
 }
 
-select {
-    font-size: medium;
-    font-family: 'Ubuntu Mono';
+button:where(:not(.myBtn)):hover:not(:disabled),
+input[type='submit']:where(:not(.myBtn)):hover:not(:disabled) {
+    background-color: #F79E10;
+    color: #000;
+    border-color: #000;
+    box-shadow: 3px 3px 0 #000;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    button:where(:not(.myBtn)),
+    input[type='submit']:where(:not(.myBtn)) {
+        background-color: #474747;
+        color: #FFF;
+        border-color: #000;
+        box-shadow: 3px 3px 0 #000;
+    }
+
+    button:where(:not(.myBtn)):hover:not(:disabled),
+    input[type='submit']:where(:not(.myBtn)):hover:not(:disabled) {
+        background-color: #F79E10;
+        color: #000;
+        border-color: #000;
+        box-shadow: 3px 3px 0 #FFF;
+    }
+}
+
+button.btn-primary,
+input[type='submit'].btn-primary {
+    background-color: #000;
+    color: #FFF;
+    border-color: #000;
+    box-shadow: 3px 3px 0 #F79E10;
+}
+
+button.btn-primary:hover:not(:disabled),
+input[type='submit'].btn-primary:hover:not(:disabled) {
+    background-color: #F79E10;
+    color: #000;
+    border-color: #000;
+    box-shadow: 3px 3px 0 #000;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    button.btn-primary:hover:not(:disabled),
+    input[type='submit'].btn-primary:hover:not(:disabled) {
+        box-shadow: 3px 3px 0 #FFF;
+    }
+}
+
+button:where(:not(.myBtn)):active:not(:disabled),
+input[type='submit']:where(:not(.myBtn)):active:not(:disabled),
+button.btn-primary:active:not(:disabled),
+input[type='submit'].btn-primary:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 transparent;
+}
+
+button:where(:not(.myBtn)):focus-visible,
+input[type='submit']:where(:not(.myBtn)):focus-visible {
+    outline: 2px solid #F79E10;
+    outline-offset: 3px;
+}
+
+button:where(:not(.myBtn)):disabled,
+input[type='submit']:where(:not(.myBtn)):disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+select,
+input:not([type='submit']):not([type='checkbox']):not([type='radio']) {
     box-sizing: border-box;
     width: 100%;
-}
-
-input {
+    padding: 0.35rem 0.5rem;
     font-size: medium;
     font-family: 'Ubuntu Mono';
-    box-sizing: border-box;
-}
-
-input:not([type='submit']) {
-    box-sizing: border-box;
-    width: 100%;
-}
-
-input[type='submit'] {
-    box-sizing: border-box;
-    cursor: pointer;
-    border: 1px outset #F79E10;
+    border: 2px solid #000;
     border-radius: 0;
-    font-size: large;
+}
+
+@media (prefers-color-scheme: light) {
+
+    select,
+    input:not([type='submit']):not([type='checkbox']):not([type='radio']) {
+        background: #f0f0f0;
+        color: black;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+
+    select,
+    input:not([type='submit']):not([type='checkbox']):not([type='radio']) {
+        background: #474747;
+        color: #FFF;
+    }
+}
+
+select:focus-visible,
+input:not([type='submit']):not([type='checkbox']):not([type='radio']):focus-visible {
+    border-color: #F79E10;
+    outline: none;
 }
 
 input[type='checkbox'] {
@@ -489,12 +523,7 @@ input[type='checkbox'] {
     height: 1rem;
 }
 
-input[type="date"] {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    min-height: 1.5rem;
-}
-
+input[type="date"],
 input[type="datetime-local"] {
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -505,20 +534,10 @@ input:user-invalid {
     background-color: #F79E10;
 }
 
-.descrizione {
-    width: 100%;
-}
+/* ==========================================================================
+   Filter Controls & Responsive Icon/Label Buttons
+   ========================================================================== */
 
-.trLabel {
-    color: #F79E10;
-}
-
-.divSpaceBetween {
-    display: flex;
-    justify-content: space-between;
-}
-
-/* Sostituisce la .date-presets-container attuale */
 .date-presets-container {
     container: date-presets / inline-size;
     display: flex;
@@ -549,7 +568,7 @@ input:user-invalid {
     align-items: center;
     justify-content: center;
     gap: 0.25rem;
-    padding: 3px 6px;
+    padding: 0.35rem 0.65rem;
     white-space: nowrap;
 }
 
@@ -559,8 +578,8 @@ input:user-invalid {
     font-feature-settings: 'liga';
 }
 
-/* Preset data: sotto 880px solo icona, 6 larghi uguali */
-@container date-presets (max-width: 880px) {
+/* Preset data: sotto 920px solo icona, 6 larghi uguali */
+@container date-presets (max-width: 920px) {
     .date-presets-container .btn-label {
         display: none;
     }
@@ -568,19 +587,20 @@ input:user-invalid {
     .date-presets-container .btn-icon-label {
         flex: 1 1 0;
         min-width: 0;
+        padding: 0.35rem 0;
     }
 }
 
-/* Azioni filtri: sotto 520px solo icona */
-@container filter-actions (max-width: 520px) {
+/* Azioni filtri: sotto 560px solo icona */
+@container filter-actions (max-width: 560px) {
     .filter-actions-container .btn-label {
         display: none;
     }
 }
 
-.googleIcon {
-    font-family: 'Material Icons';
-}
+/* ==========================================================================
+   Floating Buttons (.myBtn & .back-to-top)
+   ========================================================================== */
 
 .myBtn {
     position: fixed;
@@ -663,42 +683,139 @@ input:user-invalid {
     }
 }
 
-@media (prefers-color-scheme: light) {
-    .moneyNeutro {
-        color: #000000;
+/* ==========================================================================
+   Tables & Responsive Table
+   ========================================================================== */
+
+thead {
+    background-color: black;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+tfoot {
+    background-color: black;
+    color: white;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+
+tbody tr {
+    cursor: pointer;
+}
+
+tbody tr a {
+    all: unset;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+tbody tr:hover {
+    color: black !important;
+    background-color: #F79E10 !important;
+}
+
+tbody tr:hover span {
+    color: black;
+}
+
+/* 1. VISTA MOBILE DI DEFAULT (<= 745px) */
+.responsive-table .desktop-only,
+.responsive-table .header-desktop,
+.responsive-table .footer-desktop,
+.responsive-table .col-desktop {
+    display: none !important;
+}
+
+.responsive-table .mobile-only,
+.responsive-table .col-mobile {
+    display: table-cell;
+}
+
+tr.mobile-only,
+.responsive-table .header-mobile,
+.responsive-table .footer-mobile {
+    display: table-row;
+}
+
+/* 2. VISTA DESKTOP (> 745px) */
+@media (min-width: 746px) {
+
+    .responsive-table .mobile-only,
+    .responsive-table .header-mobile,
+    .responsive-table .footer-mobile,
+    .responsive-table .col-mobile {
+        display: none !important;
     }
 
-    .moneyGood {
-        color: #005000;
+    .responsive-table .desktop-only,
+    .responsive-table .col-desktop {
+        display: table-cell !important;
     }
 
-    .moneyBad {
-        color: #640000;
+    tr.desktop-only,
+    .responsive-table .header-desktop,
+    .responsive-table .footer-desktop {
+        display: table-row !important;
     }
+
+    .responsive-table th.col-shrink,
+    .responsive-table td.col-shrink {
+        width: 1%;
+        white-space: nowrap;
+    }
+
+    .responsive-table th.col-expand,
+    .responsive-table td.col-expand {
+        width: auto;
+    }
+}
+
+/* ==========================================================================
+   Autocomplete & Datalist
+   ========================================================================== */
+
+div.awesomplete {
+    display: inline;
+    margin-bottom: 0rem;
+}
+
+div.awesomplete ul {
+    width: calc(100vw - 30px);
+}
+
+div.awesomplete mark,
+div.awesomplete li:hover mark,
+div.awesomplete li[aria-selected="true"] mark {
+    background: #F79E10;
 }
 
 @media (prefers-color-scheme: dark) {
-    .moneyNeutro {
-        color: #FFFFFF;
+
+    div.awesomplete ul,
+    div.awesomplete ul li {
+        background-color: #474747 !important;
+        color: #FFF !important;
     }
 
-    .moneyGood {
-        color: #DCFFDC;
-    }
-
-    .moneyBad {
-        color: #FFB4B4;
+    div.awesomplete>ul:before {
+        background-color: #474747;
     }
 }
 
+.datalist-dropdown {
+    max-height: 200px;
+    overflow-y: auto;
+}
 
-/*
-==========================================================================
-Integrazione ApexCharts con il Tema di Sistema (Light/Dark)
-==========================================================================
-*/
+/* ==========================================================================
+   ApexCharts Theme Integration
+   ========================================================================== */
 
-/* Quando l'utente usa il tema LIGHT (Chiaro) */
 @media (prefers-color-scheme: light) {
     :root {
         --bar-good: #005000;
@@ -710,32 +827,25 @@ Integrazione ApexCharts con il Tema di Sistema (Light/Dark)
     .apexcharts-legend-text,
     .apexcharts-datalabel {
         fill: #464453 !important;
-        /* Il grigio scuro che usi per i tuoi h2/h3 */
     }
 }
 
-/* Quando l'utente usa il tema DARK (Scuro) */
 @media (prefers-color-scheme: dark) {
     :root {
         --bar-good: #DCFFDC;
         --bar-bad: #FFB4B4;
     }
 
-    /* Forza i testi degli assi e delle legende a diventare chiari/bianchi */
     .apexcharts-xaxis-label,
     .apexcharts-yaxis-label,
     .apexcharts-legend-text {
         fill: #F2F2F2 !important;
-        /* Il grigio chiaro del tuo body in dark mode */
     }
 
-    /* Se hai abilitato i valori numerici direttamente sui nodi/linee */
     .apexcharts-datalabel {
         fill: #F79E10 !important;
-        /* Manteniamo il brand color arancione */
     }
 
-    /* Sistema lo sfondo del Tooltip che altrimenti rimarrebbe bianco con testo bianco */
     .apexcharts-tooltip {
         background-color: #474747 !important;
         color: #FFF !important;
@@ -746,86 +856,4 @@ Integrazione ApexCharts con il Tema di Sistema (Light/Dark)
         background-color: #333 !important;
         color: #FFF !important;
     }
-}
-
-
-.responsive-table .desktop-only {
-    display: none !important;
-}
-
-.responsive-table .mobile-only {
-    display: table-cell;
-}
-
-tr.mobile-only {
-    display: table-row;
-}
-
-@media (min-width: 746px) {
-    .responsive-table .desktop-only {
-        display: table-cell !important;
-    }
-
-    tr.desktop-only {
-        display: table-row !important;
-    }
-
-    .responsive-table .mobile-only {
-        display: none !important;
-    }
-}
-
-
-/* 1. VISTA MOBILE DI DEFAULT (<= 745px) */
-.responsive-table .header-desktop,
-.responsive-table .footer-desktop,
-.responsive-table .col-desktop {
-    display: none !important;
-}
-
-.responsive-table .header-mobile,
-.responsive-table .footer-mobile {
-    display: table-row;
-}
-
-.responsive-table .col-mobile {
-    display: table-cell;
-}
-
-/* 2. VISTA DESKTOP (> 745px) */
-@media (min-width: 746px) {
-
-    .responsive-table .header-mobile,
-    .responsive-table .footer-mobile,
-    .responsive-table .col-mobile {
-        display: none !important;
-    }
-
-    .responsive-table .header-desktop,
-    .responsive-table .footer-desktop {
-        display: table-row !important;
-    }
-
-    .responsive-table .col-desktop {
-        display: table-cell !important;
-    }
-
-    /* Gestione dimensioni colonne */
-    .responsive-table th.col-shrink,
-    .responsive-table td.col-shrink {
-        width: 1%;
-        white-space: nowrap;
-        /* Impedisce che il testo vada a capo forzando la colonna a essere stretta */
-    }
-
-    .responsive-table th.col-expand,
-    .responsive-table td.col-expand {
-        width: auto;
-        /* Prende tutto lo spazio rimanente */
-    }
-}
-
-.datalist-dropdown {
-    max-height: 200px;
-    overflow-y: auto;
 }
