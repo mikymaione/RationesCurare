@@ -111,8 +111,13 @@
 
     <!-- Buttons -->
     <div class="divSpaceBetween">
-        <button @onclick="ApplyFilters" title="Apply the selected filters">Apply filters</button>
-        <button @onclick="ClearFilters" title="Clear all applied filters">Clear filters</button>
+        <div>
+            <button @onclick="ApplyFilters" title="Apply the selected filters">Apply filters</button>
+        </div>
+        <div>
+            <button @onclick="ClearViewAndFilters" title="Clear the view and all applied filters">Clear view & filters</button>
+            <button @onclick="ClearFilters" title="Clear all applied filters">Clear filters</button>
+        </div>
     </div>
 </div>
 
@@ -619,11 +624,20 @@
         }
     }
 
-    private async Task ClearFilters()
+    private async Task ClearViewAndFilters() =>
+        ClearFilters(clearView: true);
+
+    private async Task ClearFilters() =>
+        ClearFilters(clearView: false);
+
+    private async Task ClearFilters(bool clearView)
     {
         if (!loading)
         {
             loading = true;
+
+            if (clearView)
+                filterViewType = ViewType.AllTransactions;
 
             dateFrom = null;
             dateTo = null;
