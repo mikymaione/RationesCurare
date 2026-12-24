@@ -151,6 +151,7 @@ body {
    ========================================================================== */
 
 .nopointer {
+    pointer-events: none;
     cursor: initial !important;
 }
 
@@ -411,7 +412,7 @@ input[type='submit']:where(:not(.myBtn)) {
     transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease;
 }
 
-button:where(:not(.myBtn)):hover:not(:disabled),
+button:where(:not(.myBtn)):hover:not(:disabled):not(.is-busy):not(.is-locked),
 input[type='submit']:where(:not(.myBtn)):hover:not(:disabled) {
     background-color: #F79E10;
     color: #000;
@@ -429,7 +430,7 @@ input[type='submit']:where(:not(.myBtn)):hover:not(:disabled) {
         box-shadow: 3px 3px 0 #000;
     }
 
-    button:where(:not(.myBtn)):hover:not(:disabled),
+    button:where(:not(.myBtn)):hover:not(:disabled):not(.is-busy):not(.is-locked),
     input[type='submit']:where(:not(.myBtn)):hover:not(:disabled) {
         background-color: #F79E10;
         color: #000;
@@ -446,7 +447,7 @@ input[type='submit'].btn-primary {
     box-shadow: 3px 3px 0 #F79E10;
 }
 
-button.btn-primary:hover:not(:disabled),
+button.btn-primary:hover:not(:disabled):not(.is-busy):not(.is-locked),
 input[type='submit'].btn-primary:hover:not(:disabled) {
     background-color: #F79E10;
     color: #000;
@@ -456,15 +457,15 @@ input[type='submit'].btn-primary:hover:not(:disabled) {
 
 @media (prefers-color-scheme: dark) {
 
-    button.btn-primary:hover:not(:disabled),
+    button.btn-primary:hover:not(:disabled):not(.is-busy):not(.is-locked),
     input[type='submit'].btn-primary:hover:not(:disabled) {
         box-shadow: 3px 3px 0 #FFF;
     }
 }
 
-button:where(:not(.myBtn)):active:not(:disabled),
+button:where(:not(.myBtn)):active:not(:disabled):not(.is-busy):not(.is-locked),
 input[type='submit']:where(:not(.myBtn)):active:not(:disabled),
-button.btn-primary:active:not(:disabled),
+button.btn-primary:active:not(:disabled):not(.is-busy):not(.is-locked),
 input[type='submit'].btn-primary:active:not(:disabled) {
     transform: translate(3px, 3px);
     box-shadow: 0 0 0 transparent;
@@ -481,6 +482,83 @@ input[type='submit']:where(:not(.myBtn)):disabled {
     opacity: 0.5;
     cursor: not-allowed;
     box-shadow: none;
+}
+
+.wait-btn {
+    display: inline-grid;
+    align-items: center;
+    justify-items: center;
+    touch-action: manipulation;
+}
+
+.wait-btn .wb-idle,
+.wait-btn .wb-wait {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+}
+
+.wait-btn .wb-wait {
+    visibility: hidden;
+}
+
+.wait-btn.is-busy .wb-idle {
+    visibility: hidden;
+}
+
+.wait-btn.is-busy .wb-wait {
+    visibility: visible;
+}
+
+.wait-btn .wb-wait .googleIcon {
+    line-height: 1;
+    font-feature-settings: 'liga';
+}
+
+.wait-btn.is-busy .wb-wait .googleIcon {
+    animation: wb-flip 1.6s ease-in-out infinite;
+}
+
+button.wait-btn.is-busy {
+    opacity: 0.6;
+    cursor: wait;
+    pointer-events: none;
+    box-shadow: none;
+    transform: translate(3px, 3px);
+}
+
+button.wait-btn.is-locked,
+button.wait-btn:disabled:not(.is-busy) {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+}
+
+@keyframes wb-flip {
+
+    0%,
+    40% {
+        transform: rotate(0deg);
+    }
+
+    50%,
+    90% {
+        transform: rotate(180deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wait-btn.is-busy .wb-wait .googleIcon {
+        animation: none;
+    }
 }
 
 select,
