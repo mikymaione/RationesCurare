@@ -358,7 +358,8 @@
                     cashFlowItems.Add(new(
                         Year: x.Year,
                         Month: x.Month,
-                        Balance: x.Balance
+                        Balance: x.Balance,
+                        Difference: 0
                     ));
 
                 hasMoreItems = false;
@@ -406,11 +407,12 @@
                     .OrderByDescending(g => g.Year)
                     .ToListAsync();
 
-                foreach (var x in annualDataRaw)                
+                foreach (var x in annualDataRaw)
                     cashFlowItems.Add(new(
                         Year: x.Year,
                         Month: null,
-                        Balance: x.Balance
+                        Balance: x.Balance,
+                        Difference: 0
                     ));                
 
                 hasMoreItems = false;
@@ -436,7 +438,8 @@
                     cashFlowItems.Add(new(
                         Year: x.Year,
                         Month: null,
-                        Balance: runningTotal
+                        Balance: runningTotal,
+                        Difference: x.Balance
                     ));
                 }
 
@@ -466,7 +469,8 @@
                     cashFlowItems.Add(new(
                         Year: x.Year,
                         Month: x.Month,
-                        Balance: runningTotalMonthly
+                        Balance: runningTotalMonthly,
+                        Difference: x.Balance
                     ));
                 }
 
