@@ -11,7 +11,6 @@
         type="@ResolvedType"
         class="@ButtonClass"
         data-wait-btn="true"
-        data-confirm="@ConfirmMessage"
         @onclick="HandleClick">
     <span class="wb-idle">
         @if (!string.IsNullOrWhiteSpace(Icon))
@@ -24,6 +23,17 @@
         <span class="small googleIcon">hourglass_top</span>@WaitText
     </span>
 </button>
+
+<ModalDialog IsOpen="@showConfirm"
+             IsBusy="@isBusy"
+             Title="@ConfirmTitle"
+             Message="@ConfirmMessage"
+             ConfirmText="@ConfirmText"
+             ConfirmIcon="@ConfirmIcon"
+             CancelText="@CancelText"
+             CancelIcon="@CancelIcon"
+             OnConfirm="ConfirmAndExecuteAsync"
+             OnCancel="CancelConfirm" />
 
 @code {
 
@@ -50,9 +60,25 @@
     [Parameter]
     public string? ConfirmMessage { get; set; }
 
+    [Parameter]
+    public string? ConfirmTitle { get; set; }
+
+    [Parameter]
+    public string ConfirmText { get; set; } = "Confirm";
+
+    [Parameter]
+    public string ConfirmIcon { get; set; } = "check";
+
+    [Parameter]
+    public string CancelText { get; set; } = "Cancel";
+
+    [Parameter]
+    public string CancelIcon { get; set; } = "close";
+
     private ElementReference buttonRef;
     private bool isBusy;
     private bool hasNavigated;
+    private bool showConfirm;
 
     private string ResolvedType =>
         Type ?? (DoAction.HasDelegate ? "button" : "submit");
@@ -73,6 +99,27 @@
         if (isBusy || ResolvedType == "submit")
             return;
 
+        if (!string.IsNullOrWhiteSpace(ConfirmMessage))
+        {
+            await SafeUnlockAsync();
+            showConfirm = true;
+            return;
+        }
+
+        await ExecuteActionAsync();
+    }
+
+    private void CancelConfirm() =>
+        showConfirm = false;
+
+    private async Task ConfirmAndExecuteAsync()
+    {
+        showConfirm = false;
+        await ExecuteActionAsync();
+    }
+
+    private async Task ExecuteActionAsync()
+    {
         isBusy = true;
         hasNavigated = false;
         var uriBefore = NavigationManager.Uri;

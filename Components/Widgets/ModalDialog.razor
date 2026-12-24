@@ -1,0 +1,81 @@
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+
+@if (IsOpen)
+{
+    <div class="confirm-backdrop" @onclick="HandleBackdropClick">
+        <div class="confirm-dialog"
+            role="@Role"
+            aria-modal="true"
+            @onclick:stopPropagation="true">
+            
+            @if (!string.IsNullOrWhiteSpace(Title))
+            {
+                <h3>@Title</h3>
+            }
+
+            @if (ChildContent is not null)
+            {
+                @ChildContent
+            }
+            else if (!string.IsNullOrWhiteSpace(Message))
+            {
+                <p class="confirm-message">@Message</p>
+            }
+
+            <div class="confirm-actions">
+                @if (Actions is not null)
+                {
+                    @Actions
+                }
+                else
+                {
+                    <button type="button"
+                            class="btn-icon-label"
+                            disabled="@IsBusy"
+                            @onclick="Cancel">
+                        <span class="googleIcon" aria-hidden="true">@CancelIcon</span>
+                        <span class="btn-label">@CancelText</span>
+                    </button>
+                    <button type="button"
+                            class="btn-icon-label btn-primary"
+                            disabled="@IsBusy"
+                            @onclick="Confirm">
+                        <span class="googleIcon" aria-hidden="true">@ConfirmIcon</span>
+                        <span class="btn-label">@ConfirmText</span>
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool IsOpen { get; set; }
+    [Parameter] public bool IsBusy { get; set; }
+    [Parameter] public bool CloseOnBackdrop { get; set; } = true;
+    [Parameter] public string Role { get; set; } = "alertdialog";
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Message { get; set; }
+
+    [Parameter] public string ConfirmText { get; set; } = "Confirm";
+    [Parameter] public string ConfirmIcon { get; set; } = "check";
+    [Parameter] public string CancelText { get; set; } = "Cancel";
+    [Parameter] public string CancelIcon { get; set; } = "close";
+
+    [Parameter] public EventCallback OnConfirm { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? Actions { get; set; }
+
+    private async Task HandleBackdropClick()
+    {
+        if (CloseOnBackdrop && !IsBusy)
+            await Cancel();
+    }
+
+    private Task Cancel() => OnCancel.InvokeAsync();
+    private Task Confirm() => OnConfirm.InvokeAsync();
+
+}

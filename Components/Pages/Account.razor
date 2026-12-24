@@ -12,7 +12,6 @@
 @rendermode InteractiveServer
 
 @inject AppDbContext Db
-@inject IJSRuntime JS
 @inject NavigationManager NavigationManager
 
 @if (NewRecord)
@@ -28,7 +27,7 @@ else
 
 <form @onsubmit="SaveAccount">
     <div class="form-group bottomspace">
-        <label for="Nome">Name</label>        
+        <label for="Nome">Name</label>
         <input type="text" id="Nome" @bind="Nome" maxlength="255" autocomplete="on" required placeholder="Account name" disabled=@(!NewRecord) />
     </div>
 
@@ -44,12 +43,22 @@ else
         <WaitButton Text="Save" WaitText="Saving..." Icon="save" CssClass="btn-primary" DoAction="SaveAccount" />
         @if (!NewRecord)
         {
-            <WaitButton Text="Delete" WaitText="Deleting..." Icon="delete" DoAction="DeleteAccount" />
+            <WaitButton Text="Delete" WaitText="Deleting..." Icon="delete" DoAction="PrepareDeleteAccount" />
         }
     </div>
 </form>
 
 <ErrorText error="@error" />
+
+<ModalDialog
+    IsOpen="@showDeleteConfirm"
+    IsBusy="@loading"
+    Title="Confirm deletion"
+    Message="@($"Are you sure you want to delete account '{account}'?")"
+    ConfirmText="Delete"
+    ConfirmIcon="delete"
+    OnConfirm="ConfirmDeleteAccount"
+    OnCancel="CancelDelete" />
 
 @code {
 
@@ -61,7 +70,7 @@ else
 
     private string error = string.Empty;
     private bool loading;
-
+    private bool showDeleteConfirm;
 
     private bool NascondiBool
     {
@@ -104,7 +113,7 @@ else
         {
             var a = NewRecord
                 ? new()
-                : await Db.Casses.FindAsync(account)            
+                : await Db.Casses.FindAsync(account)
                     ?? throw new Exception($"Account {account} not found");
 
             if (NewRecord)
@@ -123,16 +132,17 @@ else
         {
             error = GB.FormatError(ex);
         }
-
-        loading = false;
+        finally
+        {
+            loading = false;
+        }
     }
 
-    private async Task DeleteAccount()
+    private async Task PrepareDeleteAccount()
     {
-        if (loading)
+        if (loading || NewRecord)
             return;
 
-        loading = true;
         error = string.Empty;
 
         try
@@ -144,25 +154,45 @@ else
             if (thereAreItems)
                 throw new Exception($"Cannot delete account '{account}' because it has associated transactions");
 
-            var confermato = await JS.InvokeAsync<bool>("confirm", $"Are you sure you want to delete account '{account}'?");
-
-            if (confermato)
-            {
-                var a = await Db.Casses.FindAsync(account)
-                    ?? throw new Exception($"Account '{account}' not found");
-
-                Db.Casses.Remove(a);
-
-                await Db.SaveChangesAsync();        
-                NavigationManager.NavigateTo("/accounts/");
-            }
+            showDeleteConfirm = true;
         }
         catch (Exception ex)
         {
             error = GB.FormatError(ex);
         }
+    }
 
-        loading = false;
+    private void CancelDelete() =>
+        showDeleteConfirm = false;
+
+    private async Task ConfirmDeleteAccount()
+    {
+        if (loading || NewRecord)
+            return;
+
+        loading = true;
+        error = string.Empty;
+
+        try
+        {
+            var a = await Db.Casses.FindAsync(account)
+                ?? throw new Exception($"Account '{account}' not found");
+
+            Db.Casses.Remove(a);
+
+            await Db.SaveChangesAsync();
+            showDeleteConfirm = false;
+            NavigationManager.NavigateTo("/accounts/");
+        }
+        catch (Exception ex)
+        {
+            error = GB.FormatError(ex);
+            showDeleteConfirm = false;
+        }
+        finally
+        {
+            loading = false;
+        }
     }
 
 }
