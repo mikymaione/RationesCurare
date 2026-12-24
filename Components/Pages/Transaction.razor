@@ -224,7 +224,9 @@ else
                 : new();
 
             t.Tipo = fromAccount ?? throw new Exception("From account is required");
-            t.Soldi = amount.GetValueOrDefault();
+            t.Soldi = amount is null or 0
+                ? throw new Exception("Transaction amount cannot be 0")
+                : amount.Value;
             t.Data = date;
             t.Descrizione = description ?? string.Empty;
             t.MacroArea = category ?? string.Empty;

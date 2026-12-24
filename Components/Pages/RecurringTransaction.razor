@@ -225,7 +225,9 @@ else
                 ?? throw new Exception("Recurring transaction not found")
             : new();
 
-        t.Soldi = Soldi.GetValueOrDefault();
+        t.Soldi = Soldi is null or 0
+            ? throw new Exception("Transaction amount cannot be 0")
+            : Soldi.Value;
         t.Tipo = Tipo ?? throw new Exception("From Account is required");        
         t.Descrizione = Descrizione ?? throw new Exception("Description is required");
         t.MacroArea = MacroArea ?? throw new Exception("Category is required");
