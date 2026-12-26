@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.ResponseCompression;
+using System.IO.Compression;
 using System.Security.Claims;
 using RationesCurare.Components;
 using RationesCurare.Data;
@@ -70,6 +72,31 @@ builder.Services.AddScoped<LocalStorageManager>();
 
 builder.Services.AddApexCharts();
 
+// COMPRESSIONE DELLE RISPOSTE HTTP (Brotli + Gzip)
+builder.Services.AddResponseCompression(options =>
+{
+    // Necessario perché su Aruba il sito gira in HTTPS
+    options.EnableForHttps = true;
+    options.Providers.Add<BrotliCompressionProvider>();
+    options.Providers.Add<GzipCompressionProvider>();
+    options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat([
+        "application/octet-stream",
+        "application/wasm",
+        "image/svg+xml"
+    ]);
+});
+
+builder.Services.Configure<BrotliCompressionProviderOptions>(options =>
+{
+    // Fastest è consigliato su hosting condiviso per non saturare la CPU
+    options.Level = CompressionLevel.SmallestSize;
+});
+
+builder.Services.Configure<GzipCompressionProviderOptions>(options =>
+{
+    options.Level = CompressionLevel.SmallestSize;
+});
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -78,6 +105,8 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 app.UseHttpsRedirection();
+
+app.UseResponseCompression();
 
 // Middleware nell'ordine corretto
 app.UseAuthentication();
